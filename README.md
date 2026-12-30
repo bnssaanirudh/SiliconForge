@@ -69,3 +69,10 @@ Run `make && node --test web/tests/engine.test.mjs` to compare browser FP32 outp
 See [benchmark protocol](docs/v0.3-benchmark-methodology.md) and [verified baseline manifest](docs/v0.3-baseline-manifest.json). The reusable native executor preserves SFGRAPH1/CLI semantics. Run a three-trial in-process benchmark with the pinned trained model; raw timings, diagnostics, host and workload manifests are exported. This is a reference measurement, not a claimed optimization speedup.
 
 **v0.3 qualified:** [first 100 task ledger and measured benchmark](docs/v0.3-first-100-qualification.md) — 16,416 timed calls and 2,052 separate diagnostic traces; 48 real held-out windows + 9 synthetic. Forced shallow p50 31.14 µs, forced full p50 129.47 µs for the held-out subgroup on the single CI host. This measures different paths; it is not an optimization speedup or physical device result. Next: [measured adaptive policy](https://github.com/bnssaanirudh/SiliconForge/issues/1).
+
+
+## v0.4 calibrated policy — qualified with fixed-path outcome
+
+[Protocol and results](docs/v0.4-policy.md) · [Qualification manifest](docs/v0.4-qualification.json) · [CI run 52687628930](https://github.com/bnssaanirudh/SiliconForge/actions/runs/52687628930).
+
+The frozen policy passed its quality and coverage targets on all 2,947 held-out windows (87.43% macro-F1, 100% coverage, zero observed deadline misses), but every prediction took the shallow exit. Fixed full achieved 87.98%. The measured nontrivial route-mix gate failed, so no adaptive benefit is claimed and a fixed-path baseline remains recommended. Native profile identity is Linux-host/session-specific; no hard deadline or physical hardware guarantee.
