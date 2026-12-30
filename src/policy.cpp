@@ -1,5 +1,6 @@
 #include "policy.hpp"
 #include "engine.hpp"
+#include "parse.hpp"
 #include <openssl/evp.h>
 #include <algorithm>
 #include <array>
@@ -27,21 +28,21 @@ std::string sha(std::istream& in){
     if(EVP_DigestFinal_ex(ctx.get(),out,&n)!=1||n!=32)throw std::runtime_error("SHA256 final failed");
     std::ostringstream s;s<<std::hex<<std::setfill('0');for(unsigned i=0;i<n;++i)s<<std::setw(2)<<static_cast<unsigned>(out[i]);return s.str();
 }
-std::string file_sha(const std::string& path){std::ifstream in(path,std::ios::binary);if(!in)throw std::runtime_error("cannot identify file");return sha(in);}
+std::string file_sha(const std::string& path){bounded_file(path,64*1024*1024);std::ifstream in(path,std::ios::binary);if(!in)throw std::runtime_error("cannot identify file");return sha(in);}
 std::string line(const char* path){std::ifstream in(path);std::string s;std::getline(in,s);return s;}
 std::string field(const char* path,const std::string& prefix){std::ifstream in(path);std::string s;while(std::getline(in,s))if(s.rfind(prefix,0)==0)return s;return "";}
 struct Identity {std::string model,host,binary;};
 Identity identity(const char* model){
-    auto boot=line("/proc/sys/kernel/random/boot_id");
+    bounded_file(model,model_limit);auto boot=line("/proc/sys/kernel/random/boot_id");
     auto cpu=field("/proc/cpuinfo","model name");
     auto affinity=field("/proc/self/status","Cpus_allowed_list:");
     if(boot.empty()||affinity.empty())throw std::runtime_error("host identity unavailable; measured profile disabled");
     std::istringstream stream(boot+"\n"+cpu+"\n"+affinity+"\n"+line("/sys/fs/cgroup/cpu.max")+"\n"+line("/sys/fs/cgroup/cpuset.cpus.effective"));
     return {file_sha(model),sha(stream),file_sha("/proc/self/exe")};
 }
-double number(const char* s,double min,double max){
-    std::size_t n=0;const std::string text(s);double d=std::stod(text,&n);
-    if(n!=text.size()||!std::isfinite(d)||d<min||d>max)throw std::runtime_error("invalid numeric option");
+double number(std::string_view s,double min,double max){
+    double d=decimal<double>(s);
+    if(d<min||d>max)throw std::runtime_error("invalid numeric option");
     return d;
 }
 std::size_t integer(const std::string& s,std::size_t max){if(s.empty()||s.find_first_not_of("0123456789")!=std::string::npos)throw std::runtime_error("invalid integer");auto n=std::stoull(s);if(n==0||n>max)throw std::runtime_error("invalid integer bounds");return static_cast<std::size_t>(n);}
@@ -55,14 +56,14 @@ Profile load_profile(const char* path,const Identity& id){
     if(!(s>>magic>>model>>host>>binary>>units>>ctime>>ttl>>a>>b>>d)||magic!="SFCOST1"||units!="ns")throw std::runtime_error("invalid cost profile format");
     require_end(s);
     if(model!=id.model||host!=id.host||binary!=id.binary)throw std::runtime_error("cost profile identity mismatch");
-    const double created=number(ctime.c_str(),0,1e11),valid=number(ttl.c_str(),1,86400);
+    const double created=number(ctime,0,1e11),valid=number(ttl,1,86400);
     const auto now=std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
     if(now<created||now-created>valid)throw std::runtime_error("stale or future cost profile");
-    double shallow=number(a.c_str(),1,1e10),full=number(b.c_str(),shallow,1e10),inc=number(d.c_str(),1,full);
+    double shallow=number(a,1,1e10),full=number(b,shallow,1e10),inc=number(d,1,full);
     return {sha(hashinput),shallow,full,inc};
 }
 std::vector<Window> workload(const char* file){
-    std::ifstream in(file);std::string magic,n;if(!(in>>magic>>n)||magic!="SFWORK1")throw std::runtime_error("invalid workload");
+    bounded_file(file,workload_limit);std::ifstream in(file);auto magic=token(in),n=token(in);if(magic!="SFWORK1")throw std::runtime_error("invalid workload");
     std::vector<Window> windows;auto count=integer(n,4096);windows.reserve(count);
     for(std::size_t i=0;i<count;++i)windows.push_back(read_window(in));
     require_end(in);return windows;

@@ -1,0 +1,66 @@
+name: v0.8 hardening qualification
+on:
+  push:
+    paths: ['src/**','tests/**','python/hardening.py','python/security_review.py','security/**','Makefile','.github/workflows/hardening.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hardening:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python -m pip install -r requirements-test.txt coverage==7.10.7 pip-audit==2.9.0
+          mkdir -p runs/hardening
+          python -m pip freeze > runs/hardening/environment.txt
+      - name: Strict malformed input and memory safety
+        run: |
+          make test CXX=g++
+          make opt-generic opt-sanitize harden-sanitize CXX=g++
+          python python/hardening.py --output runs/hardening/fuzz-native.json
+      - name: Coverage diagnostics and browser integrity
+        run: |
+          make harden-coverage CXX=g++
+          coverage run --branch --source=python -m unittest discover -s tests
+          coverage json -o runs/hardening/python-coverage.json
+          node --experimental-test-coverage --test web/tests/engine.test.mjs > runs/hardening/browser-coverage.txt
+      - name: Redacted repository scan
+        run: python python/security_review.py runs/hardening/repository-review.json
+      - name: Python direct dependency audit
+        id: pyaudit
+        continue-on-error: true
+        run: pip-audit --no-deps --disable-pip -r security/requirements-direct.txt --format json --output runs/hardening/python-audit.json
+      - name: JavaScript development dependency audit
+        id: jsaudit
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/sf-npm-audit
+          cd /tmp/sf-npm-audit
+          npm init -y >/dev/null
+          npm install --package-lock-only --ignore-scripts playwright@1.56.1
+          npm audit --json > "$GITHUB_WORKSPACE/runs/hardening/js-audit.json"
+      - name: Record security gate, including scanner failures
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          d=pathlib.Path('runs/hardening')
+          py='${{ steps.pyaudit.outcome }}';js='${{ steps.jsaudit.outcome }}'
+          report={'native_and_sanitizer':'passed','coverage':'collected','python_audit':py,'javascript_audit':js,'security_gate':'passed' if py==js=='success' else 'blocked_pending_review'}
+          (d/'gate.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(report)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: siliconforge-v08-hardening-evidence
+          retention-days: 30
+          path: runs/hardening/
+          if-no-files-found: warn

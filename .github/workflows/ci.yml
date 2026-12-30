@@ -1,5 +1,7 @@
 name: Native runtime qualification
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   native:
     runs-on: ubuntu-latest

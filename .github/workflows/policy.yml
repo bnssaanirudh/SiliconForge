@@ -27,6 +27,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: siliconforge-v04-policy-evidence
+          retention-days: 30
           path: |
             runs/policy/*.json
             runs/policy/*.jsonl

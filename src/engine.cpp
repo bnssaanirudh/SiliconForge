@@ -1,5 +1,6 @@
 #include "engine.hpp"
 #include "binary_model.hpp"
+#include "parse.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -31,7 +32,7 @@ template<class T> struct CountAlloc {
 };
 using Scratch=std::vector<float,CountAlloc<float>>;
 template<class Range> void finite(const Range& v) {for(float x:v)if(!std::isfinite(x))throw std::runtime_error("non-finite activation");}
-template<class Range> void read_into(std::istream& in,Range& v){for(float& x:v)if(!(in>>x)||!std::isfinite(x))throw std::runtime_error("invalid or missing numeric value");}
+template<class Range> void read_into(std::istream& in,Range& v){for(float& x:v)x=decimal<float>(token(in));}
 V read(std::istream& in,std::size_t n){V v(n);read_into(in,v);return v;}
 template<class F> auto stage(F f, double* out){
     if(!out)return f();
@@ -72,20 +73,20 @@ void validate(Mode mode,Policy p){
     if(mode!=Mode::shallow&&mode!=Mode::full&&mode!=Mode::adaptive&&mode!=Mode::conditional_full_diagnostic)throw std::runtime_error("invalid mode");
     if(!std::isfinite(p.temperature)||p.temperature<.05||p.temperature>20)throw std::runtime_error("invalid temperature");
     if(mode!=Mode::adaptive)return;
-    if(!std::isfinite(p.threshold)||!std::isfinite(p.budget_ms)||!std::isfinite(p.shallow_ms)||!std::isfinite(p.full_ms)||p.threshold<0||p.threshold>1||p.budget_ms<0||p.shallow_ms<=0||p.full_ms<p.shallow_ms)throw std::runtime_error("invalid routing policy");
+    if(!std::isfinite(p.threshold)||!std::isfinite(p.budget_ms)||!std::isfinite(p.shallow_ms)||!std::isfinite(p.full_ms)||p.threshold<0||p.threshold>1||p.budget_ms<0||p.budget_ms>10000||p.shallow_ms<=0||p.full_ms>10000||p.full_ms<p.shallow_ms)throw std::runtime_error("invalid routing policy");
 }
 }
-void require_end(std::istream& in){std::string s;if(in>>s)throw std::runtime_error("unexpected trailing data");}
+void require_end(std::istream& in){in>>std::ws;if(in.peek()!=std::char_traits<char>::eof()||in.bad())throw std::runtime_error("unexpected trailing data");}
 Window read_window(std::istream& in){Window v{};read_into(in,v);return v;}
-Window load_window(const std::string& path){std::ifstream in(path);auto v=read_window(in);require_end(in);return v;}
+Window load_window(const std::string& path){bounded_file(path,window_limit);std::ifstream in(path);in.imbue(std::locale::classic());auto v=read_window(in);require_end(in);return v;}
 Model Model::load(const std::string& path){
-    std::ifstream in(path,std::ios::binary);std::string magic;
+    bounded_file(path,model_limit);std::ifstream in(path,std::ios::binary);in.imbue(std::locale::classic());
     std::array<char,8> probe{};in.read(probe.data(),probe.size());in.clear();in.seekg(0);
     if(std::string(probe.data(),probe.size())==std::string("SFBIN1\0\0",8)){
         auto a=read_binary_model(in);Model m;
         m.mean_=std::move(a[0]);m.scale_=std::move(a[1]);m.w1_=std::move(a[2]);m.b1_=std::move(a[3]);m.ws_=std::move(a[4]);m.bs_=std::move(a[5]);m.w2_=std::move(a[6]);m.b2_=std::move(a[7]);m.wd_=std::move(a[8]);m.bd_=std::move(a[9]);return m;
     }
-    if(!(in>>magic)||magic!="SFGRAPH1")throw std::runtime_error("unsupported graph version");
+    if(token(in)!="SFGRAPH1")throw std::runtime_error("unsupported graph version");
     Model m;m.mean_=read(in,C);m.scale_=read(in,C);m.w1_=read(in,H*C*3);m.b1_=read(in,H);m.ws_=read(in,K*H);m.bs_=read(in,K);m.w2_=read(in,D*H*3);m.b2_=read(in,D);m.wd_=read(in,K*D);m.bd_=read(in,K);
     require_end(in);for(float s:m.scale_)if(s<=0)throw std::runtime_error("invalid normalization scale");
     return m;

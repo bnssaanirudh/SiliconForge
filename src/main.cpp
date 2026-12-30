@@ -2,6 +2,7 @@
 #include "benchmark.hpp"
 #include "policy.hpp"
 #include "optimized.hpp"
+#include "parse.hpp"
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -10,8 +11,8 @@
 
 namespace {
 double number(const char* str){
-    std::size_t n=0;const std::string s(str);double x=std::stod(s,&n);
-    if(n!=s.size()||!std::isfinite(x)||x<0)throw std::runtime_error("invalid numeric option");
+    double x=sf::decimal<double>(str);
+    if(x<0)throw std::runtime_error("invalid numeric option");
     return x;
 }
 void emit(const sf::Result& r){
@@ -24,6 +25,7 @@ void emit(const sf::Result& r){
 }
 int main(int argc,char** argv){
     using namespace sf;
+    std::locale::global(std::locale::classic());
     try{
         if(argc>1&&std::string(argv[1]).rfind("opt-",0)==0)return optimization_main(argc,argv);
         if(argc>1&&std::string(argv[1])=="benchmark")return benchmark_main(argc,argv);

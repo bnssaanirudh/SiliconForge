@@ -1,4 +1,5 @@
 #include "optimized.hpp"
+#include "parse.hpp"
 #include "kernels.hpp"
 #include <algorithm>
 #include <chrono>
@@ -23,7 +24,7 @@ std::size_t integer(const char* s,std::size_t lo,std::size_t hi){
     auto n=std::stoull(v);if(n<lo||n>hi)throw std::runtime_error("integer bounds");return static_cast<std::size_t>(n);
 }
 std::vector<Window> workload(const char* file,std::size_t max){
-    std::ifstream in(file);std::string magic,n;if(!(in>>magic>>n)||magic!="SFWORK1")throw std::runtime_error("invalid workload");
+    bounded_file(file,workload_limit);std::ifstream in(file);auto magic=token(in),n=token(in);if(magic!="SFWORK1")throw std::runtime_error("invalid workload");
     auto count=integer(n.c_str(),1,max);std::vector<Window> out;out.reserve(count);for(std::size_t i=0;i<count;++i)out.push_back(read_window(in));require_end(in);return out;
 }
 struct Variant {

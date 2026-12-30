@@ -1,0 +1,51 @@
+name: v0.7 model research qualification
+on:
+  push:
+    paths: ['python/research.py','python/hhar.py','python/verify_research.py','configs/v07.json','tests/test_research.py','.github/workflows/research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements-train.txt
+          mkdir -p runs
+          python -m pip freeze > runs/research-environment.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: siliconforge-har-qualification
+          path: frozen
+          run-id: 52681407268
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          curl --fail --location --retry 3 --max-time 240 'https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip' -o har.zip
+          python python/prepare_har.py har.zip data/har
+      - name: Preregistered seed, architecture and loss studies
+        run: |
+          python python/research.py --data data/har --checkpoint frozen/model.pt --output runs/research
+          python python/verify_research.py runs/research
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: siliconforge-v07-model-evidence
+          retention-days: 30
+          path: |
+            runs/research/*.json
+            runs/research/*.pt
+            runs/research/*.sf
+            runs/research-environment.txt
+            !runs/research/*.resume.pt
+          if-no-files-found: warn

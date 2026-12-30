@@ -91,3 +91,7 @@ On the matched x86-64 CI host, AVX2 reduced median held-out forced-full computat
 
 
 [Verified CI evidence](https://github.com/bnssaanirudh/SiliconForge/actions/runs/52713435335) · [Frozen qualification manifest](docs/v0.6-qualification.json). The original checkpoint re-export matches the pinned graph; binary serialization reduces bytes from 29,531 to 9,832. All 2,947 official windows preserve class predictions across tested FP32 runtimes. On the matched CPU host, AVX2 leads single-window shallow inference (7.15 µs vs ONNX 16.96 µs), while ONNX leads full and batch-16 inference. Experimental INT8 preserves comparable F1 but is substantially slower in NumPy; FP32 remains the default.
+
+## v0.7 model research / v0.8 hardening
+
+[Research protocol and data provenance](docs/v0.7-model-research.md) · [Native input hardening and security gate](docs/v0.8-hardening.md). Preregistered CPU-only model studies, experimental HHAR preprocessing (real cross-device transfer blocked pending verified sensor mapping), strict native decimal parsing, seeded malformed-input testing, sanitizers and dependency-audit evidence. Existing qualified FP32 runtime remains the reference.

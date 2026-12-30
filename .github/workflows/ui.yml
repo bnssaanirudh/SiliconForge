@@ -30,5 +30,6 @@ jobs:
         if: always()
         with:
           name: frontend-render-previews
+          retention-days: 30
           path: runs/ui-preview/
           if-no-files-found: ignore

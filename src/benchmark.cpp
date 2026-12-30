@@ -1,5 +1,6 @@
 #include "benchmark.hpp"
 #include "engine.hpp"
+#include "parse.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -30,8 +31,8 @@ std::size_t integer(const char* s,std::size_t min,std::size_t max){
     const auto n=std::stoull(v);if(n<min||n>max)throw std::runtime_error("benchmark integer out of bounds");return static_cast<std::size_t>(n);
 }
 std::vector<Window> workload(const char* path){
-    std::ifstream in(path);std::string magic,n;
-    if(!(in>>magic>>n)||magic!="SFWORK1")throw std::runtime_error("invalid workload header");
+    bounded_file(path,workload_limit);std::ifstream in(path);auto magic=token(in),n=token(in);
+    if(magic!="SFWORK1")throw std::runtime_error("invalid workload header");
     const auto count=integer(n.c_str(),1,512);
     std::vector<Window> v;v.reserve(count);
     for(std::size_t i=0;i<count;++i)v.push_back(read_window(in));

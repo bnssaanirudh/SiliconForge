@@ -24,7 +24,7 @@ Result result(Route route,Reason reason,const Logits& v,double temperature){
 void validate(Mode mode,Policy p){
     if(mode!=Mode::shallow&&mode!=Mode::full&&mode!=Mode::adaptive&&mode!=Mode::conditional_full_diagnostic)throw std::runtime_error("invalid mode");
     if(!std::isfinite(p.temperature)||p.temperature<.05||p.temperature>20)throw std::runtime_error("invalid temperature");
-    if(mode==Mode::adaptive&&(!std::isfinite(p.threshold)||!std::isfinite(p.budget_ms)||!std::isfinite(p.shallow_ms)||!std::isfinite(p.full_ms)||p.threshold<0||p.threshold>1||p.budget_ms<0||p.shallow_ms<=0||p.full_ms<p.shallow_ms))throw std::runtime_error("invalid routing policy");
+    if(mode==Mode::adaptive&&(!std::isfinite(p.threshold)||!std::isfinite(p.budget_ms)||!std::isfinite(p.shallow_ms)||!std::isfinite(p.full_ms)||p.threshold<0||p.threshold>1||p.budget_ms<0||p.budget_ms>10000||p.shallow_ms<=0||p.full_ms>10000||p.full_ms<p.shallow_ms))throw std::runtime_error("invalid routing policy");
 }
 void pool_head(Kernel k,const float* x,std::size_t ci,float* avg,const float* w,const float* b,Logits& out){
     for(std::size_t i=0;i<ci;++i){
