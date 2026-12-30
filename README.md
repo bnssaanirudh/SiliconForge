@@ -51,3 +51,14 @@ Training uses dual supervised losses; internal validation holds out whole traini
 - v0.5: external-device dataset evaluation (HHAR), demo dashboard, release evidence and limitations.
 
 No semiconductor, embedded-device, clinical, or production-readiness claims. GitHub CI is configured but not yet run remotely.
+
+## Interactive inference studio
+
+Serve the static browser frontend on localhost (no API key or server-side inference):
+
+```sh
+python -m http.server 8765 --bind 127.0.0.1 --directory web
+```
+
+Open http://127.0.0.1:8765/. The interface uses the real qualified SFGRAPH1 weights from [CI run 52681407268](https://github.com/bnssaanirudh/SiliconForge/actions/runs/52681407268), with a pinned SHA-256, local synthetic demonstration stimuli and optional local-only raw input. Model-quality and numerical parity figures come from the archived qualification artifact (22 source files hashed; 96 held-out windows in parity). Browser timings are not native timings; budget estimates are illustrative. The visualization illustrates the computation, not a physical chip. 
+Run `make && node --test web/tests/engine.test.mjs` to compare browser FP32 outputs with C++.

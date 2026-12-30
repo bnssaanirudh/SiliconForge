@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101315">
+<title>SiliconForge — Compute with intent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>silicon<span>forge.</span></a><nav aria-label="Main"><a href="#architecture">Architecture</a><a href="#lab">Inference lab</a><a href="#evidence">Evidence</a></nav><a class="header-cta" href="https://github.com/bnssaanirudh/SiliconForge" target="_blank" rel="noopener">Source <span>↗</span></a></header>
+<main id="top">
+<section class="hero" id="architecture">
+<div class="hero-inner"><div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> Conditional neural execution</p>
+<h1>Compute<br>with <em>intent.</em></h1>
+<p class="hero-description">One model. Two execution paths. A neural runtime that only spends computation when the signal demands it.</p>
+<a class="primary" href="#lab">Enter the inference lab <span>↘</span></a></div>
+<div class="hero-art"><canvas id="chip" aria-label="Conceptual illustration of layered neural execution hardware"></canvas><div class="art-label"><span>SF / GRAPH 01</span><span>CPU-FIRST ARCHITECTURE</span></div></div>
+</div>
+<div class="hero-bottom"><span>Native C++17 · PyTorch · ONNX Runtime</span><span>Open-source engineering / UCI HAR</span></div>
+</section>
+<section class="proof" aria-label="Verified model evidence">
+<div><p class="section-kicker">Held-out qualification</p><h2>Evidence, not estimates.</h2><a href="#evidence">Inspect the run ↗</a></div>
+<div class="metric"><span id="f1metric">—</span><small>Full-model macro-F1</small></div>
+<div class="metric"><span id="testmetric">—</span><small>Held-out windows</small></div>
+<div class="metric"><span id="paritymetric">—</span><small>Cross-runtime samples</small></div>
+</section>
+<section class="lab" id="lab">
+<div class="section-head"><div><p class="section-kicker">Interactive runtime</p><h2>Inside the decision.</h2></div><p>Inspect how the trained graph routes a signal. Change the policy, compare both exits, or upload a window. All computations stay in your browser.</p></div>
+<div class="lab-grid">
+<div class="panel signal-panel">
+<div class="panel-heading"><h3>01 / Input signal</h3><span id="signal-kind">SYNTHETIC STIMULUS</span></div>
+<div class="sample-controls"><button class="sample active" data-sample="0">Rhythmic</button><button class="sample" data-sample="1">High motion</button><button class="sample" data-sample="2">Low motion</button><label class="upload">Upload window<input id="upload" type="file" accept=".txt,.csv"></label></div>
+<canvas id="wave" aria-label="Nine channel input; three accelerometer axes plotted"></canvas>
+<div class="signal-legend"><span><i class="key c1"></i> body acc X</span><span><i class="key c2"></i> body acc Y</span><span><i class="key c3"></i> body acc Z</span><span>128 samples / channel</span></div>
+<p class="small" id="signal-note">Generated input for exploration, not an actual activity recording or a model-quality test.</p>
+</div>
+<div class="panel policy-panel"><div class="panel-heading"><h3>02 / Execution policy</h3><span>ESTIMATE-BASED</span></div>
+<div class="mode" role="group" aria-label="Execution mode"><button data-mode="auto" class="active" aria-pressed="true">Adaptive</button><button data-mode="shallow" aria-pressed="false">Shallow</button><button data-mode="full" aria-pressed="false">Full</button></div>
+<label class="slider-label" for="confidence">Minimum confidence <output id="confout">85%</output></label><input id="confidence" type="range" min="0" max="100" value="85">
+<label class="slider-label" for="budget">Budget <output id="budgetout">3.0 ms</output></label><input id="budget" type="range" min="0" max="5" step=".1" value="3">
+<div class="cost"><span>Shallow estimate <b>1.0 ms</b></span><span>Full path estimate <b>3.0 ms</b></span></div>
+<p class="small">Illustrative scheduling costs, not CPU measurements. Forced paths ignore the budget.</p>
+<button class="run" id="run" disabled>Run inference <span>↗</span></button>
+</div>
+<div class="panel result-panel">
+<div class="panel-heading"><h3>03 / Routed execution</h3><span id="model-status" role="status">VERIFYING MODEL</span></div>
+<div class="route-diagram"><div class="node on" id="node-in">Input<span>9 × 128</span></div><div class="connector"></div><div class="node" id="node-shallow">Shallow<span>16 channels</span></div><div class="connector"></div><div class="node" id="node-full">Deep<span>32 channels</span></div></div>
+<div class="result-main"><div><p class="section-kicker" id="route">AWAITING MODEL</p><h3 id="prediction" aria-live="polite">—</h3><p id="reason">Loading verified model weights.</p></div><div class="confidence-number" id="result-confidence">—</div></div>
+<div class="probabilities" id="probabilities" aria-label="Class probabilities"></div>
+<div class="result-footer"><span id="timing">Browser execution: —</span><span>Not native CPU benchmark</span></div>
+</div>
+</div></section>
+<section class="evidence" id="evidence"><div class="section-head"><div><p class="section-kicker">Reproducibility</p><h2>Three runtimes.<br>One graph.</h2></div><p>Trained on the official UCI HAR dataset with subject-disjoint validation. Final metrics use untouched test subjects.</p></div>
+<div class="evidence-grid"><div class="ev-box"><h3>Training &amp; held-out quality</h3><div id="quality"></div><p id="split" class="small">Loading run evidence…</p></div><div class="ev-box"><h3>Numerical parity</h3><div id="errors"></div><p class="small">Maximum absolute logit errors across 96 test windows; both exits checked. Class agreement required.</p></div></div>
+<div class="source-row"><div><strong>Model provenance</strong><p id="digest">Verifying SHA-256…</p></div><a href="https://github.com/bnssaanirudh/SiliconForge/actions/runs/52681407268" target="_blank" rel="noopener">View qualification CI ↗</a><a href="assets/evidence.json">Read evidence JSON ↗</a></div>
+<p class="limitations">Scope: CPU-first research software. No silicon, embedded-device, energy, native latency or clinical claims. Browser compute is distinct from C++ performance.</p>
+</section>
+</main><footer><a class="brand" href="#top">silicon<span>forge.</span></a><span>Built for verifiable adaptive inference.</span><a href="https://github.com/bnssaanirudh/SiliconForge">GitHub ↗</a></footer>
+<script type="module" src="app.mjs"></script>
+</body></html>

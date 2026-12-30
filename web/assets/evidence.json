@@ -1,0 +1,123 @@
+{
+  "run_id": 52681407268,
+  "artifact_id": 18210239769,
+  "artifact_sha256": "eddece8535f518df66d4b87005118bb457fea483a95388e01a338725208f00e3",
+  "commit": "307849c964dc2173cd42c608dbc0f1eafc79ecd1",
+  "training": {
+    "dataset": "UCI HAR, official inertial signals",
+    "dataset_doi": "10.24432/C54S4K",
+    "seed": 2026,
+    "epochs": 25,
+    "torch": "2.8.0+cpu",
+    "subjects": {
+      "train": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        11,
+        14,
+        15,
+        16,
+        17,
+        21,
+        22,
+        23,
+        27,
+        28,
+        29,
+        30
+      ],
+      "validation": [
+        1,
+        19,
+        25,
+        26
+      ],
+      "test": [
+        2,
+        4,
+        9,
+        10,
+        12,
+        13,
+        18,
+        20,
+        24
+      ]
+    },
+    "counts": {
+      "train": 5844,
+      "validation": 1508,
+      "test": 2947
+    },
+    "sha256": {
+      "train/Inertial Signals/body_acc_x_train.txt": "89f7bf5e360384804439d00f463dd2f717c452c683cac6c0a09b1a191d8ce4a2",
+      "train/Inertial Signals/body_acc_y_train.txt": "4775a586a5a1acc6706edee08c685835daea7bc1d9274e7e7e8d660fea173944",
+      "train/Inertial Signals/body_acc_z_train.txt": "9155718981ff1331dcd2d30aee545905ffba71af9ece5a08d6dfdeeb7d2ec4fb",
+      "train/Inertial Signals/body_gyro_x_train.txt": "423f6806f09059de3c1f443cf1d04a3c3907dc7ee17b5d296ed775b07aa6cde6",
+      "train/Inertial Signals/body_gyro_y_train.txt": "42419d8aaefd1a319561998defb167bfa57f7e51d656b6012d5a59c0b10f5260",
+      "train/Inertial Signals/body_gyro_z_train.txt": "05bc629faee918b0f5b99cd2e68f860c785889627ec8efeb85c29282f3963988",
+      "train/Inertial Signals/total_acc_x_train.txt": "41a7fe1da7b529cc6c2c3d7df97c98752bea74d7a142673dd59c7820fad3b5e6",
+      "train/Inertial Signals/total_acc_y_train.txt": "03bd3a80c0c04bf354597ad62920158b4b6605e157d856a1aab9abb357d40c5d",
+      "train/Inertial Signals/total_acc_z_train.txt": "5be3b593f88d49bb8f740c1c41379fc928ea8608d706594ebbba81cd800a5a33",
+      "train/y_train.txt": "415b3357e2e2d5e70a45c781947c6bdd80e0410a579d862eedcd6bbce3c694ef",
+      "train/subject_train.txt": "66e1e2fbe9b396fa5155f531dc3348c803f503be663e2318772d49947db9153a",
+      "test/Inertial Signals/body_acc_x_test.txt": "c07eb8ee8c76eafcd94b42111082700e10f4956b769fbbb0d5413c14f38774fa",
+      "test/Inertial Signals/body_acc_y_test.txt": "0ed0057b41f6870b16a6953ef17f6d42bc5542fa304319fb6b7f424dd3380f0b",
+      "test/Inertial Signals/body_acc_z_test.txt": "a2b58317137533bdbf2342bf301ae854c15b1168259cc7b582c2dd131e3d81d5",
+      "test/Inertial Signals/body_gyro_x_test.txt": "fb4f27f13e4e08055043f34ed52f6d8bbe8ebce7dff9475ff92be03b3d3f607c",
+      "test/Inertial Signals/body_gyro_y_test.txt": "d2501166b2b1f645b51f722fcf31f3aa1e9a3edae18d49322612f37b4495cb80",
+      "test/Inertial Signals/body_gyro_z_test.txt": "90a18ce534be0dfc616cefdac9874e2ea599ae20421cd161361c2a33f40cfa5e",
+      "test/Inertial Signals/total_acc_x_test.txt": "ea71c339c828561bc1dc6f7301a54aeb7e61e6312cb2387ebaea832ffd04203d",
+      "test/Inertial Signals/total_acc_y_test.txt": "32692c617b40c16e020bf059a316bd6bf3a63d771f030dfc5fa4003f390b6f67",
+      "test/Inertial Signals/total_acc_z_test.txt": "622ddf1d9532fbe340472074ef1edd1a2f58aa332682542bb36a8c03c9ba9e04",
+      "test/y_test.txt": "2a94cb53ca46b956c1b2aebd4a09a72badd8a8e9ea9cdfe9f31b3306a08666bb",
+      "test/subject_test.txt": "63b8c577f4a85431c06bd87f6384608c90a9f72f05c7956dd21255dc63515c07"
+    },
+    "graph_sha256": "03668711bca42e1b3a479683fab767b052746a2ef408f5a1e88887ed381983a8",
+    "validation": {
+      "full_macro_f1": 0.9099666745382167,
+      "threshold": 0.271221786737442,
+      "early_fraction": 1.0,
+      "routed_macro_f1": 0.9244226783604065
+    },
+    "test": {
+      "shallow_macro_f1": 0.8743482901842019,
+      "full_macro_f1": 0.8797521808791539,
+      "routed_macro_f1": 0.8743482901842019,
+      "early_fraction": 1.0
+    },
+    "limitations": "Routing here is confidence-only; latency estimates require separate calibration."
+  },
+  "parity": {
+    "status": "passed",
+    "test_windows": 96,
+    "sample_seed": 2026,
+    "samples_per_activity": 16,
+    "rtol": 0.0003,
+    "atol": 3e-05,
+    "native_max_abs_error": [
+      5.723124999690299e-06,
+      1.14479785153776e-05
+    ],
+    "onnx_max_abs_error": [
+      3.814697265625e-06,
+      7.62939453125e-06
+    ],
+    "native_and_onnx_class_agreement": true,
+    "onnxruntime": "1.22.1",
+    "sample_subjects": [
+      2,
+      4,
+      9,
+      10,
+      12,
+      13,
+      18,
+      20,
+      24
+    ]
+  }
+}
