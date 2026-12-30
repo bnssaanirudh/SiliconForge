@@ -1,4 +1,5 @@
 #include "engine.hpp"
+#include "binary_model.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -78,7 +79,12 @@ void require_end(std::istream& in){std::string s;if(in>>s)throw std::runtime_err
 Window read_window(std::istream& in){Window v{};read_into(in,v);return v;}
 Window load_window(const std::string& path){std::ifstream in(path);auto v=read_window(in);require_end(in);return v;}
 Model Model::load(const std::string& path){
-    std::ifstream in(path);std::string magic;
+    std::ifstream in(path,std::ios::binary);std::string magic;
+    std::array<char,8> probe{};in.read(probe.data(),probe.size());in.clear();in.seekg(0);
+    if(std::string(probe.data(),probe.size())==std::string("SFBIN1\0\0",8)){
+        auto a=read_binary_model(in);Model m;
+        m.mean_=std::move(a[0]);m.scale_=std::move(a[1]);m.w1_=std::move(a[2]);m.b1_=std::move(a[3]);m.ws_=std::move(a[4]);m.bs_=std::move(a[5]);m.w2_=std::move(a[6]);m.b2_=std::move(a[7]);m.wd_=std::move(a[8]);m.bd_=std::move(a[9]);return m;
+    }
     if(!(in>>magic)||magic!="SFGRAPH1")throw std::runtime_error("unsupported graph version");
     Model m;m.mean_=read(in,C);m.scale_=read(in,C);m.w1_=read(in,H*C*3);m.b1_=read(in,H);m.ws_=read(in,K*H);m.bs_=read(in,K);m.w2_=read(in,D*H*3);m.b2_=read(in,D);m.wd_=read(in,K*D);m.bd_=read(in,K);
     require_end(in);for(float s:m.scale_)if(s<=0)throw std::runtime_error("invalid normalization scale");

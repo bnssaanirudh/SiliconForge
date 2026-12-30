@@ -83,6 +83,24 @@ int optimization_main(int argc,char** argv){
         std::cout<<"{\"kernel\":\""<<name<<"\",\"process_peak_rss_kib\":"<<peak()<<",\"workspace_bytes\":"<<(name=="reference"?0:Workspace::bytes);
         trace_json(t);std::cout<<"}\n";return 0;
     }
+    if(cmd=="opt-interop"){
+        if(argc!=9)throw std::runtime_error("usage: opt-interop MODEL WORKLOAD KERNEL MODE BATCH WARMUP ITERATIONS");
+        auto windows=workload(argv[3],512);std::string k(argv[4]),m(argv[5]);auto batch=integer(argv[6],1,512),warm=integer(argv[7],1,50),iters=integer(argv[8],1,100);
+        if(windows.size()%batch||(m!="shallow"&&m!="full"))throw std::runtime_error("invalid matched workload");
+        auto mode=m=="shallow"?Mode::shallow:Mode::full;auto start=Clock::now();
+        std::unique_ptr<Executor> ref;std::unique_ptr<OptimizedExecutor> opt;Workspace ws;
+        if(k=="reference")ref=std::make_unique<Executor>(Model::load(argv[2]));else opt=std::make_unique<OptimizedExecutor>(Model::load(argv[2]),parse_kernel(k));
+        auto load_ns=ns(start);std::vector<Result> out(batch);std::vector<double> times;double checksum=0;
+        for(std::size_t pass=0;pass<warm+iters;++pass)for(std::size_t i=0;i<windows.size();i+=batch){
+            auto t=Clock::now();
+            for(std::size_t j=0;j<batch;++j)out[j]=ref?ref->run(windows[i+j],mode):opt->run(windows[i+j],mode,{},ws);
+            auto elapsed=ns(t);if(pass>=warm)times.push_back(elapsed);
+            for(const auto& x:out)checksum+=x.confidence+x.label;
+        }
+        std::cout<<"{\"load_ns\":"<<load_ns<<",\"peak_rss_kib\":"<<peak()<<",\"checksum\":"<<checksum<<",\"samples_ns\":[";
+        for(std::size_t i=0;i<times.size();++i)std::cout<<(i?",":"")<<times[i];
+        std::cout<<"]}\n";return 0;
+    }
     if(cmd=="opt-parity"){
         if(argc!=4)throw std::runtime_error("usage: opt-parity MODEL WORKLOAD");
         const Executor ref(Model::load(argv[2]));auto v=candidates(argv[2]);auto windows=workload(argv[3],4096);
