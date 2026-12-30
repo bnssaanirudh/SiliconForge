@@ -50,7 +50,7 @@ Training uses dual supervised losses; internal validation holds out whole traini
 - v0.4: contiguous reusable arena, profiling and measured vectorized variants; compare scalar vs optimized native, PyTorch and ONNX under matched settings. Target 1.25x median speedup over scalar native and within 1 pp full macro-F1, not claimed results.
 - v0.5: external-device dataset evaluation (HHAR), demo dashboard, release evidence and limitations.
 
-No semiconductor, embedded-device, clinical, or production-readiness claims. Native GCC/Clang CI, real HAR qualification and desktop/mobile UI qualification passed at the audited v0.2 baseline. The v0.3 benchmark workflow must pass before its release is qualified.
+No semiconductor, embedded-device, clinical, or production-readiness claims. Native GCC/Clang CI, real HAR qualification and desktop/mobile UI qualification passed at the audited v0.2 baseline. The v0.3 reference benchmark and same-runner repeat passed, alongside native, training and UI regression checks.
 
 ## Interactive inference studio
 
@@ -66,3 +66,5 @@ Run `make && node --test web/tests/engine.test.mjs` to compare browser FP32 outp
 ## v0.3 native benchmark
 
 See [benchmark protocol](docs/v0.3-benchmark-methodology.md) and [verified baseline manifest](docs/v0.3-baseline-manifest.json). The reusable native executor preserves SFGRAPH1/CLI semantics. Run a three-trial in-process benchmark with the pinned trained model; raw timings, diagnostics, host and workload manifests are exported. This is a reference measurement, not a claimed optimization speedup.
+
+**v0.3 qualified:** [first 100 task ledger and measured benchmark](docs/v0.3-first-100-qualification.md) — 16,416 timed calls and 2,052 separate diagnostic traces; 48 real held-out windows + 9 synthetic. Forced shallow p50 31.14 µs, forced full p50 129.47 µs for the held-out subgroup on the single CI host. This measures different paths; it is not an optimization speedup or physical device result. Next: [measured adaptive policy](https://github.com/bnssaanirudh/SiliconForge/issues/1).
