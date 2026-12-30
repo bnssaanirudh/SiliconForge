@@ -52,6 +52,8 @@ def main():
     if np.intersect1d(subjects, st).size:
         raise ValueError("official train/test subjects overlap")
     tr, va = group_validation(subjects, args.seed)
+    if any(set(labels) != set(range(6)) for labels in (y[tr], y[va], yt)):
+        raise ValueError("activity class missing in one split")
     mean = x[tr].mean(axis=(0, 2), dtype=np.float64).astype(np.float32)
     scale = np.maximum(x[tr].std(axis=(0, 2), dtype=np.float64), 1e-6).astype(np.float32)
     model = TwoExit(mean, scale)
@@ -96,9 +98,15 @@ def main():
             np.testing.assert_allclose(actual, expected, rtol=3e-4, atol=3e-5)
     graph = args.output / "har.sf"
     export(graph, arrays)
+    torch.save(model.state_dict(), args.output / "model.pt")
+    torch.onnx.export(model, torch.from_numpy(xt[:1]), args.output / "har.onnx",
+                      input_names=["window"], output_names=["shallow", "full"],
+                      dynamic_axes={"window": {0: "batch"}, "shallow": {0: "batch"},
+                                    "full": {0: "batch"}}, opset_version=17, dynamo=False)
     np.savetxt(args.output / "sample.txt", xt[0], fmt="%.9g")
     report = {
-        "dataset": "UCI HAR, user-supplied official inertial signals",
+        "dataset": "UCI HAR, official inertial signals",
+        "dataset_doi": "10.24432/C54S4K",
         "seed": args.seed, "epochs": args.epochs, "torch": torch.__version__,
         "subjects": {"train": np.unique(subjects[tr]).tolist(),
                      "validation": np.unique(subjects[va]).tolist(),

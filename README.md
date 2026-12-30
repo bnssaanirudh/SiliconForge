@@ -33,12 +33,14 @@ Auto parameters are threshold, budget_ms, shallow estimate_ms, and **total condi
 Obtain the official UCI HAR dataset from https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones and extract the directory containing train/ and test/. Do not use feature tables in place of raw inertial windows. On a free CPU environment with PyTorch installed:
 
 ```sh
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-train.txt
 python python/train.py --data "/path/to/UCI HAR Dataset" --output runs/har --seed 2026
 build/siliconforge runs/har/har.sf runs/har/sample.txt full
+python python/qualify.py --data "/path/to/UCI HAR Dataset" --run runs/har
 ```
 
-Training uses dual supervised losses; internal validation holds out whole training subjects. The official test subjects are kept separate, and normalization is fit on training subjects alone. Threshold selection targets a validation macro-F1 loss no worse than 1 percentage point; test quality is reported separately, not guaranteed. The report records source-file hashes, group IDs, seeds, model digest and test metrics. This training path is implemented but not executed in the initial runtime qualification because PyTorch and official raw data are not installed in the workspace. Do not claim actual HAR accuracy, latency or speedup.
+Training uses dual supervised losses; internal validation holds out whole training subjects. The official test subjects are kept separate, and normalization is fit on training subjects alone. Threshold selection targets a validation macro-F1 loss no worse than 1 percentage point; test quality is reported separately, not guaranteed. The report records source-file hashes, group IDs, seeds, model digest and test metrics. The real-data GitHub Actions workflow verifies the official archive against a SHA-256 previously recorded in the AERION project, trains on CPU and compares both exits with PyTorch and ONNX Runtime across 96 fixed held-out windows. Training and comparisons remain pending until this workflow passes. Do not claim actual HAR accuracy, latency or speedup.
 
 ## Qualification and next milestones
 
