@@ -77,3 +77,10 @@ See [benchmark protocol](docs/v0.3-benchmark-methodology.md) and [verified basel
 [Protocol and results](docs/v0.4-policy.md) · [Qualification manifest](docs/v0.4-qualification.json) · [CI run 52687628930](https://github.com/bnssaanirudh/SiliconForge/actions/runs/52687628930).
 
 The frozen policy passed its quality and coverage targets on all 2,947 held-out windows (87.43% macro-F1, 100% coverage, zero observed deadline misses), but every prediction took the shallow exit. Fixed full achieved 87.98%. The measured nontrivial route-mix gate failed, so no adaptive benefit is claimed and a fixed-path baseline remains recommended. Native profile identity is Linux-host/session-specific; no hard deadline or physical hardware guarantee.
+
+
+## v0.5 native optimization — qualified
+
+[Protocol and results](docs/v0.5-optimization.md) · [Qualification manifest](docs/v0.5-qualification.json) · [CI run 52689111083](https://github.com/bnssaanirudh/SiliconForge/actions/runs/52689111083).
+
+On the matched x86-64 CI host, AVX2 reduced median held-out forced-full computation from 119.203 µs to 15.733 µs (**7.58× speedup**; limited three-trial bootstrap interval 7.43–7.68×). All 2,947 official test windows matched both exits across reference and optimized variants; full macro-F1 remained 87.98%. Warm optimized execution performs zero core heap allocations using a 24,704-byte aligned arena. No physical-device performance or adaptive-routing gain is implied. Use the explicit optimized API or opt-run command; legacy and measured-profile policy paths remain unchanged until recalibrated.
