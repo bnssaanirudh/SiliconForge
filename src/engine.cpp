@@ -61,14 +61,15 @@ Logits head(const Scratch& x,const V& w,const V& b,std::size_t ci,Trace* tr){
     for(std::size_t o=0;o<K;++o)for(std::size_t i=0;i<ci;++i)out[o]+=w[o*ci+i]*avg[i];
     finite(out);return out;
 }
-Result result(Route route,Reason reason,Logits v){
+Result result(Route route,Reason reason,Logits v,double temperature=1){
     const auto it=std::max_element(v.begin(),v.end());
-    double sum=0;for(float z:v)sum+=std::exp(static_cast<double>(z)-*it);
+    double sum=0;for(float z:v)sum+=std::exp((static_cast<double>(z)-*it)/temperature);
     return {route,reason,v,static_cast<std::size_t>(it-v.begin()),1.0/sum};
 }
 Result reject(Reason reason){Result r;r.reason=reason;return r;}
 void validate(Mode mode,Policy p){
-    if(mode!=Mode::shallow&&mode!=Mode::full&&mode!=Mode::adaptive)throw std::runtime_error("invalid mode");
+    if(mode!=Mode::shallow&&mode!=Mode::full&&mode!=Mode::adaptive&&mode!=Mode::conditional_full_diagnostic)throw std::runtime_error("invalid mode");
+    if(!std::isfinite(p.temperature)||p.temperature<.05||p.temperature>20)throw std::runtime_error("invalid temperature");
     if(mode!=Mode::adaptive)return;
     if(!std::isfinite(p.threshold)||!std::isfinite(p.budget_ms)||!std::isfinite(p.shallow_ms)||!std::isfinite(p.full_ms)||p.threshold<0||p.threshold>1||p.budget_ms<0||p.shallow_ms<=0||p.full_ms<p.shallow_ms)throw std::runtime_error("invalid routing policy");
 }
@@ -88,20 +89,48 @@ Executor::Executor(Model model):model_(std::move(model)){
     if(model_.weight_bytes()!=sizeof(float)*(C+C+H*C*3+H+K*H+K+D*H*3+D+K*D+K))throw std::runtime_error("invalid model ownership");
 }
 Result Executor::run(const Window& input,Mode mode,Policy p,Trace* tr)const{
+    return run_impl(input,mode,p,tr,nullptr,0);
+}
+Result Executor::run_profiled(const Window& input,Policy p,double deep_increment_ns,DeadlineInfo& d)const{
+    if(!std::isfinite(deep_increment_ns)||deep_increment_ns<=0)throw std::runtime_error("invalid deep cost");
+    d=DeadlineInfo{};
+    return run_impl(input,Mode::adaptive,p,nullptr,&d,deep_increment_ns);
+}
+Result Executor::run_impl(const Window& input,Mode mode,Policy p,Trace* tr,DeadlineInfo* deadline,double deep_increment_ns)const{
     validate(mode,p);if(tr)*tr=Trace{};
+    const auto start=deadline?Clock::now():Clock::time_point{};
+    const double budget_ns=p.budget_ms*1e6;
+    auto elapsed=[&]{return std::chrono::duration<double,std::nano>(Clock::now()-start).count();};
+    auto finish=[&](Result r){
+        if(deadline){
+            deadline->elapsed_ns=elapsed();
+            deadline->attempted_route=r.route;
+            deadline->deadline_miss=deadline->compute_attempted&&deadline->elapsed_ns>budget_ns;
+            if(deadline->deadline_miss&&r.accepted())return reject(Reason::deadline_exceeded);
+        }
+        return r;
+    };
+    if(deadline&&p.budget_ms<p.shallow_ms)return finish(reject(Reason::below_shallow_budget));
+    if(deadline)deadline->compute_attempted=true;
     const auto x=stage([&]{return normalize(input,model_.mean_,model_.scale_,tr);},tr?&tr->normalization_ns:nullptr);
-    if(mode==Mode::adaptive&&p.budget_ms<p.shallow_ms)return reject(Reason::below_shallow_budget);
+    if(mode==Mode::adaptive&&p.budget_ms<p.shallow_ms)return finish(reject(Reason::below_shallow_budget));
     const auto a=stage([&]{return conv(x,model_.w1_,model_.b1_,C,H,tr);},tr?&tr->encoder_ns:nullptr);
     if(mode!=Mode::full){
         const auto s=stage([&]{return head(a,model_.ws_,model_.bs_,H,tr);},tr?&tr->shallow_head_ns:nullptr);
-        auto r=stage([&]{return result(Route::shallow,mode==Mode::shallow?Reason::forced_shallow:Reason::confident_shallow,s);},tr?&tr->decision_ns:nullptr);
-        if(mode==Mode::shallow||r.confidence>=p.threshold)return r;
-        if(p.budget_ms<p.full_ms)return reject(Reason::below_full_budget);
+        auto r=stage([&]{return result(Route::shallow,mode==Mode::shallow?Reason::forced_shallow:Reason::confident_shallow,s,p.temperature);},tr?&tr->decision_ns:nullptr);
+        if(deadline){
+            deadline->shallow_evaluated=true;deadline->shallow_confidence=r.confidence;
+            deadline->post_shallow_ns=elapsed();deadline->remaining_ns=std::max(0.0,budget_ns-deadline->post_shallow_ns);
+            if(deadline->post_shallow_ns>budget_ns)return finish(reject(Reason::deadline_exceeded));
+        }
+        if(mode==Mode::shallow||(mode==Mode::adaptive&&r.confidence>=p.threshold))return finish(r);
+        if(mode==Mode::adaptive&&p.budget_ms<p.full_ms)return finish(reject(Reason::below_full_budget));
+        if(deadline&&deadline->remaining_ns<deep_increment_ns)return finish(reject(Reason::below_remaining_budget));
     }
     const auto d=stage([&]{return conv(a,model_.w2_,model_.b2_,H,D,tr);},tr?&tr->deep_ns:nullptr);
     const auto v=stage([&]{return head(d,model_.wd_,model_.bd_,D,tr);},tr?&tr->full_head_ns:nullptr);
-    return stage([&]{return result(Route::full,mode==Mode::full?Reason::forced_full:Reason::deep_fallback,v);},tr?&tr->decision_ns:nullptr);
+    return finish(stage([&]{return result(Route::full,mode==Mode::full?Reason::forced_full:Reason::deep_fallback,v,p.temperature);},tr?&tr->decision_ns:nullptr));
 }
 const char* route_name(Route r)noexcept{switch(r){case Route::shallow:return "shallow";case Route::full:return "full";case Route::abstain:return "abstain";}return "invalid";}
-const char* reason_name(Reason r)noexcept{switch(r){case Reason::forced_shallow:return "forced_shallow";case Reason::confident_shallow:return "confident_shallow";case Reason::forced_full:return "forced_full";case Reason::deep_fallback:return "deep_fallback";case Reason::below_shallow_budget:return "below_shallow_budget";case Reason::below_full_budget:return "below_full_budget";}return "invalid";}
+const char* reason_name(Reason r)noexcept{switch(r){case Reason::forced_shallow:return "forced_shallow";case Reason::confident_shallow:return "confident_shallow";case Reason::forced_full:return "forced_full";case Reason::deep_fallback:return "deep_fallback";case Reason::below_shallow_budget:return "below_shallow_budget";case Reason::below_full_budget:return "below_full_budget";case Reason::below_remaining_budget:return "below_remaining_budget";case Reason::deadline_exceeded:return "deadline_exceeded";case Reason::cost_profile_unavailable:return "cost_profile_unavailable";}return "invalid";}
 }

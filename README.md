@@ -4,7 +4,7 @@ Portfolio project 03/10: hardware-aware conditional neural execution. CPU-only, 
 
 ## Build and verify
 
-Python 3.12, NumPy, Make, C++17 compiler. From the repository root:
+Python 3.12, NumPy, Make, C++17 compiler, and OpenSSL development headers (libssl-dev on Ubuntu). From the repository root:
 
 ```sh
 python -m pip install -r requirements-test.txt
@@ -47,8 +47,9 @@ Training uses dual supervised losses; internal validation holds out whole traini
 - v0.1 (complete locally): versioned graph, deterministic C++ native execution, early/full/abstain paths, independent NumPy parity, malformed input rejection, grouped split/loader tests, CI workflow configuration.
 - v0.2: real UCI HAR training on CPU, pinned raw-source manifest and independent PyTorch/native/ONNX Runtime parity on held-out data.
 - v0.3: in-process benchmarking with warmup, repeated measurements, p50/p95, peak memory, host and thread metadata; calibrate total conditional path cost and plot measured quality/latency frontier.
-- v0.4: contiguous reusable arena, profiling and measured vectorized variants; compare scalar vs optimized native, PyTorch and ONNX under matched settings. Target 1.25x median speedup over scalar native and within 1 pp full macro-F1, not claimed results.
-- v0.5: external-device dataset evaluation (HHAR), demo dashboard, release evidence and limitations.
+- v0.4: calibrated confidence, host-bound measured budgets, frozen policy sweep, held-out quality/cost qualification and reproducible native replay. See [v0.4 policy protocol](docs/v0.4-policy.md).
+- v0.5 onward: reusable arena, profiling, measured vectorized variants, matched backend comparisons and external-device dataset evaluation. Target speedup is not a claimed result.
+
 
 No semiconductor, embedded-device, clinical, or production-readiness claims. Native GCC/Clang CI, real HAR qualification and desktop/mobile UI qualification passed at the audited v0.2 baseline. The v0.3 reference benchmark and same-runner repeat passed, alongside native, training and UI regression checks.
 

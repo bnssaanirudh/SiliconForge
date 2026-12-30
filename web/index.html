@@ -39,7 +39,7 @@
 <label class="slider-label" for="confidence">Minimum confidence <output id="confout">85%</output></label><input id="confidence" type="range" min="0" max="100" value="85">
 <label class="slider-label" for="budget">Budget <output id="budgetout">3.0 ms</output></label><input id="budget" type="range" min="0" max="5" step=".1" value="3">
 <div class="cost"><span>Shallow estimate <b>1.0 ms</b></span><span>Full path estimate <b>3.0 ms</b></span></div>
-<p class="small">Illustrative scheduling costs, not CPU measurements. Forced paths ignore the budget.</p>
+<p class="small">Illustrative browser scheduling costs, not measured CPU costs. Native v0.4 profiles are host-specific and cannot be used here. Forced paths ignore the budget.</p>
 <button class="run" id="run" disabled>Run inference <span>↗</span></button>
 </div>
 <div class="panel result-panel">
