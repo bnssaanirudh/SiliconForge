@@ -1,0 +1,290 @@
+{
+  "commit": "0cd93618ef0465fc728cf01ab863a5b970093c54",
+  "workflow_run": 52717160783,
+  "artifact_id": 18226068167,
+  "archive_sha256": "0b66616dbf0f74ba5e93bede50d6776b2a378fb87687c1f05ef49fc2c2bafc7f",
+  "files_sha256": {
+    "fuzz-sanitized.json": "9986ea5de8a43af7f718ea829a85c5ba8d6fe3d9ae0b42b111a7f6df363ae4e8",
+    "python-coverage.json": "aac07558e7bc55272aa3bbc55dfb7eb257503429a9afdfae39d144a8e0617cfe",
+    "gate.json": "e0c2058bcc7b57cdd1280e21b1a9576131ed6e50a0c6351b2530208b3937d87b",
+    "browser-coverage.txt": "bcdd2d1b6d507e0effecafe8e3363cd3627b65f71fd8ac31983a82fe6f4acdbe",
+    "environment.txt": "d67bfaa2300d56521ae2540dbcd10c00fcb957fcbfd00f32704d85b8f3448dce",
+    "js-audit.json": "45ba248fc6956a03da77702dfd95087741de1cde5b4d698baf9a97a2b0ae69bd",
+    "gcov-optimized.txt": "6eafc1ba11c0b57c3154a307fefd72d18c9d43dc0f1f26f824d48509aea9b343",
+    "fuzz-native.json": "718d4ffe0fd365dbda46ebf18435d0788dd1f3c2ff674e23626a7454254c8ff3",
+    "gcov-engine.txt": "033618dc65e7609e3345c07e406ad621b02a9346a6db4e525ada7562619cc3d8",
+    "repository-review.json": "1de98e4aa22abf8b0fc5ae543f9c946a7c82f678643e510ce1a2cd8fb8bc6040",
+    "python-audit.json": "b9fe3447b0cc76146cce97e1dd2ccc9d5c6652ba9dc160285fa0154bfbef12cf"
+  },
+  "gate": {
+    "native_and_sanitizer": "passed",
+    "coverage": "collected",
+    "python_audit": "failure",
+    "javascript_audit": "success",
+    "security_gate": "blocked_pending_review"
+  },
+  "fuzz_counts": {
+    "fuzz-native": 158,
+    "fuzz-sanitized": 158
+  },
+  "repository_review": {
+    "findings": [],
+    "limitations": "Pattern scan only, not proof no secret exists; files over 2 MiB excluded. Action tags are recorded, not verified SHA pins.",
+    "scanned_files": 90,
+    "workflow_review": [
+      {
+        "artifact_retention_explicit": true,
+        "explicit_permissions": true,
+        "file": "benchmark.yml",
+        "third_party_action_refs": [
+          "actions/checkout@v4",
+          "actions/setup-python@v5",
+          "actions/upload-artifact@v4"
+        ]
+      },
+      {
+        "artifact_retention_explicit": false,
+        "explicit_permissions": true,
+        "file": "ci.yml",
+        "third_party_action_refs": [
+          "actions/checkout@v4",
+          "actions/setup-python@v5"
+        ]
+      },
+      {
+        "artifact_retention_explicit": true,
+        "explicit_permissions": true,
+        "file": "har.yml",
+        "third_party_action_refs": [
+          "actions/checkout@v4",
+          "actions/setup-python@v5",
+          "actions/upload-artifact@v4"
+        ]
+      },
+      {
+        "artifact_retention_explicit": true,
+        "explicit_permissions": true,
+        "file": "hardening.yml",
+        "third_party_action_refs": [
+          "actions/checkout@v4",
+          "actions/setup-python@v5",
+          "actions/setup-node@v4",
+          "actions/upload-artifact@v4"
+        ]
+      },
+      {
+        "artifact_retention_explicit": true,
+        "explicit_permissions": true,
+        "file": "interoperability.yml",
+        "third_party_action_refs": [
+          "actions/checkout@v4",
+          "actions/setup-python@v5",
+          "actions/download-artifact@v4",
+          "actions/upload-artifact@v4"
+        ]
+      },
+      {
+        "artifact_retention_explicit": true,
+        "explicit_permissions": true,
+        "file": "optimization.yml",
+        "third_party_action_refs": [
+          "actions/checkout@v4",
+          "actions/setup-python@v5",
+          "actions/upload-artifact@v4"
+        ]
+      },
+      {
+        "artifact_retention_explicit": true,
+        "explicit_permissions": true,
+        "file": "policy.yml",
+        "third_party_action_refs": [
+          "actions/checkout@v4",
+          "actions/setup-python@v5",
+          "actions/upload-artifact@v4"
+        ]
+      },
+      {
+        "artifact_retention_explicit": true,
+        "explicit_permissions": true,
+        "file": "research.yml",
+        "third_party_action_refs": [
+          "actions/checkout@v4",
+          "actions/setup-python@v5",
+          "actions/download-artifact@v4",
+          "actions/upload-artifact@v4"
+        ]
+      },
+      {
+        "artifact_retention_explicit": true,
+        "explicit_permissions": true,
+        "file": "ui.yml",
+        "third_party_action_refs": [
+          "actions/checkout@v4",
+          "actions/setup-node@v4",
+          "actions/upload-artifact@v4"
+        ]
+      }
+    ]
+  },
+  "python_audit_findings": [
+    {
+      "name": "torch",
+      "version": "2.8.0",
+      "advisories": [
+        {
+          "id": "PYSEC-2025-206",
+          "fix_versions": [
+            "2.9.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2025-204",
+          "fix_versions": [
+            "2.9.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-139",
+          "fix_versions": []
+        },
+        {
+          "id": "PYSEC-2025-203",
+          "fix_versions": [
+            "2.9.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-2286",
+          "fix_versions": [
+            "2.10.0"
+          ]
+        },
+        {
+          "id": "GHSA-vgrw-7cvw-pwgx",
+          "fix_versions": [
+            "2.9.1"
+          ]
+        },
+        {
+          "id": "GHSA-rrmf-rvhw-rf47",
+          "fix_versions": [
+            "2.13.0"
+          ]
+        },
+        {
+          "id": "GHSA-qfhq-4f3w-5fph",
+          "fix_versions": [
+            "2.10.0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "onnx",
+      "version": "1.18.0",
+      "advisories": [
+        {
+          "id": "PYSEC-2026-103",
+          "fix_versions": [
+            "1.21.0rc1"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-104",
+          "fix_versions": [
+            "1.21.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-2240",
+          "fix_versions": [
+            "1.21.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-2241",
+          "fix_versions": [
+            "1.21.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-2239",
+          "fix_versions": [
+            "1.21.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-2689",
+          "fix_versions": [
+            "1.22.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-3587",
+          "fix_versions": [
+            "1.22.0"
+          ]
+        },
+        {
+          "id": "PYSEC-2026-3876",
+          "fix_versions": [
+            "1.21.0"
+          ]
+        },
+        {
+          "id": "GHSA-q69g-f4f5-v8m7",
+          "fix_versions": [
+            "1.22.0"
+          ]
+        },
+        {
+          "id": "GHSA-6pwm-x34p-fvj2",
+          "fix_versions": [
+            "1.22.0"
+          ]
+        },
+        {
+          "id": "GHSA-48m4-24cq-37qf",
+          "fix_versions": [
+            "1.22.0"
+          ]
+        },
+        {
+          "id": "GHSA-m4pr-6v3c-6fgr",
+          "fix_versions": [
+            "1.22.0"
+          ]
+        }
+      ]
+    }
+  ],
+  "js_audit_summary": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "coverage": {
+    "native_engine_line_percent": 75.74,
+    "native_engine_branches_taken_at_least_once_percent": 40.95,
+    "optimized_line_percent": 98.7,
+    "optimized_branches_taken_at_least_once_percent": 65.79,
+    "python_totals": {
+      "covered_lines": 781,
+      "num_statements": 1640,
+      "percent_covered": 45.91928251121076,
+      "percent_covered_display": "46",
+      "missing_lines": 859,
+      "excluded_lines": 0,
+      "num_branches": 590,
+      "num_partial_branches": 75,
+      "covered_branches": 243,
+      "missing_branches": 347
+    },
+    "browser_engine_line_percent": 100,
+    "browser_engine_branch_percent": 86.3
+  },
+  "release_status": "hardening tests passed; Python dependency security gate blocked; no release tag"
+}

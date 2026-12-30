@@ -95,3 +95,6 @@ On the matched x86-64 CI host, AVX2 reduced median held-out forced-full computat
 ## v0.7 model research / v0.8 hardening
 
 [Research protocol and data provenance](docs/v0.7-model-research.md) · [Native input hardening and security gate](docs/v0.8-hardening.md). Preregistered CPU-only model studies, experimental HHAR preprocessing (real cross-device transfer blocked pending verified sensor mapping), strict native decimal parsing, seeded malformed-input testing, sanitizers and dependency-audit evidence. Existing qualified FP32 runtime remains the reference.
+
+
+[Verified research evidence](docs/v0.7-qualification.json): eleven candidates, three matched baseline seeds, 2,947 official test windows, thirteen synthetic perturbations. Original qualified model retained; HHAR real transfer blocked. [Verified hardening evidence](docs/v0.8-qualification.json): 158 native and 158 ASan/UBSan malformed-input cases passed; Python dependency audit has open advisories against the pinned training/comparator versions, so security release gate remains blocked. No claim of production readiness.
