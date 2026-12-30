@@ -1,0 +1,51 @@
+# SiliconForge v0.1 — native conditional execution foundation
+
+Portfolio project 03/10: hardware-aware conditional neural execution. CPU-only, no purchased hardware, no paid services.
+
+## Build and verify
+
+Python 3.12, NumPy, Make, C++17 compiler. From the repository root:
+
+```sh
+python -m pip install -r requirements-test.txt
+make test
+python python/demo.py
+```
+
+The synthetic demo uses **untrained** weights and illustrative latency estimates, not real accuracy or hardware performance evidence. It exercises forced full, confident early exit, full fallback and abstention.
+
+## Architecture
+
+Raw [9 channels × 128 time steps] → per-channel train-only standardization → Conv1d/ReLU (16 channels, kernel 3, same padding) → global average + shallow linear head; optionally → Conv1d/ReLU (32 channels) → global average + deep linear head. Outputs are six logits (classes 0–5). The native executable is independent of PyTorch and NumPy.
+
+SFGRAPH1 is a strict fixed-architecture FP32 text format: magic token followed by mean[9], scale[9], conv1 weights[16,9,3], bias[16], shallow weights[6,16], bias[6], conv2 weights[32,16,3], bias[32], deep weights[6,32], bias[6]. Tensors are C-order flattened, whitespace separated. Raw windows likewise contain 1152 channel-major values. A different graph version, missing/trailing/nonfinite values, nonpositive scale and activation overflow fail closed.
+
+```sh
+build/siliconforge model.sf window.txt full
+build/siliconforge model.sf window.txt shallow
+build/siliconforge model.sf window.txt auto 0.85 2.0 0.5 1.5
+```
+
+Auto parameters are threshold, budget_ms, shallow estimate_ms, and **total conditional full path** estimate_ms. They must be measured for a specific host and workload before any performance claim. If the shallow stage exceeds the estimated budget, or confidence is insufficient and the full path cannot fit, the system abstains rather than returning an unqualified label. This is estimate-based admission, not a hard real-time guarantee or a calibrated probability.
+
+## Real-data milestone
+
+Obtain the official UCI HAR dataset from https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones and extract the directory containing train/ and test/. Do not use feature tables in place of raw inertial windows. On a free CPU environment with PyTorch installed:
+
+```sh
+python -m pip install -r requirements-train.txt
+python python/train.py --data "/path/to/UCI HAR Dataset" --output runs/har --seed 2026
+build/siliconforge runs/har/har.sf runs/har/sample.txt full
+```
+
+Training uses dual supervised losses; internal validation holds out whole training subjects. The official test subjects are kept separate, and normalization is fit on training subjects alone. Threshold selection targets a validation macro-F1 loss no worse than 1 percentage point; test quality is reported separately, not guaranteed. The report records source-file hashes, group IDs, seeds, model digest and test metrics. This training path is implemented but not executed in the initial runtime qualification because PyTorch and official raw data are not installed in the workspace. Do not claim actual HAR accuracy, latency or speedup.
+
+## Qualification and next milestones
+
+- v0.1 (complete locally): versioned graph, deterministic C++ native execution, early/full/abstain paths, independent NumPy parity, malformed input rejection, grouped split/loader tests, CI workflow configuration.
+- v0.2: real UCI HAR training on CPU, pinned raw-source manifest and independent PyTorch/native/ONNX Runtime parity on held-out data.
+- v0.3: in-process benchmarking with warmup, repeated measurements, p50/p95, peak memory, host and thread metadata; calibrate total conditional path cost and plot measured quality/latency frontier.
+- v0.4: contiguous reusable arena, profiling and measured vectorized variants; compare scalar vs optimized native, PyTorch and ONNX under matched settings. Target 1.25x median speedup over scalar native and within 1 pp full macro-F1, not claimed results.
+- v0.5: external-device dataset evaluation (HHAR), demo dashboard, release evidence and limitations.
+
+No semiconductor, embedded-device, clinical, or production-readiness claims. GitHub CI is configured but not yet run remotely.
