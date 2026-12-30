@@ -1,6 +1,7 @@
 #include "engine.hpp"
 #include "benchmark.hpp"
 #include "policy.hpp"
+#include "optimized.hpp"
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -24,6 +25,7 @@ void emit(const sf::Result& r){
 int main(int argc,char** argv){
     using namespace sf;
     try{
+        if(argc>1&&std::string(argv[1]).rfind("opt-",0)==0)return optimization_main(argc,argv);
         if(argc>1&&std::string(argv[1])=="benchmark")return benchmark_main(argc,argv);
         if(argc>1){const std::string cmd(argv[1]);if(cmd=="profile-id"||cmd=="policy-probe"||cmd=="policy"||cmd=="policy-batch")return policy_main(argc,argv);}
         if(argc!=4&&argc!=8)throw std::runtime_error("usage: siliconforge MODEL WINDOW shallow|full|auto [threshold budget_ms shallow_est_ms full_est_ms]");

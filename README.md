@@ -48,7 +48,8 @@ Training uses dual supervised losses; internal validation holds out whole traini
 - v0.2: real UCI HAR training on CPU, pinned raw-source manifest and independent PyTorch/native/ONNX Runtime parity on held-out data.
 - v0.3: in-process benchmarking with warmup, repeated measurements, p50/p95, peak memory, host and thread metadata; calibrate total conditional path cost and plot measured quality/latency frontier.
 - v0.4: calibrated confidence, host-bound measured budgets, frozen policy sweep, held-out quality/cost qualification and reproducible native replay. See [v0.4 policy protocol](docs/v0.4-policy.md).
-- v0.5 onward: reusable arena, profiling, measured vectorized variants, matched backend comparisons and external-device dataset evaluation. Target speedup is not a claimed result.
+- v0.5: reusable arena, scalar/time-major/SIMD variants, bounded batches, and matched reference performance qualification. See [optimization protocol](docs/v0.5-optimization.md).
+- v0.6 onward: backend comparators and external-device datasets.
 
 
 No semiconductor, embedded-device, clinical, or production-readiness claims. Native GCC/Clang CI, real HAR qualification and desktop/mobile UI qualification passed at the audited v0.2 baseline. The v0.3 reference benchmark and same-runner repeat passed, alongside native, training and UI regression checks.

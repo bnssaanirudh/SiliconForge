@@ -332,7 +332,7 @@ def main():
     p.add_argument("--per-class",type=int,default=8)
     p.add_argument("--baseline",type=Path,help="Optional verified same-host previous run")
     p.add_argument("--compiler",default="c++")
-    p.add_argument("--flags",default="-std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror")
+    p.add_argument("--flags",default="-std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off")
     a=p.parse_args()
     if not (1<=a.warmup<=100 and 1<=a.iterations<=100 and 2<=a.trials<=12 and 1<=a.per_class<=64):
         p.error("invalid bounded benchmark config")

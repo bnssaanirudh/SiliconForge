@@ -1,0 +1,43 @@
+name: v0.5 native optimization qualification
+on:
+  push:
+    paths: ['src/**', 'python/optimization.py', 'python/verify_optimization.py', 'python/benchmark.py', 'tests/**', 'Makefile', '.github/workflows/optimization.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  optimization:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - run: make test CXX=g++
+      - name: Scalar-only fallback and ASan/UBSan
+        run: make opt-generic opt-sanitize CXX=g++
+      - name: Acquire hash-pinned official data
+        run: |
+          curl --fail --location --retry 3 --max-time 240 'https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip' -o har.zip
+          python python/prepare_har.py har.zip data/har
+      - name: Matched native timing and whole-test numerical parity
+        run: |
+          python python/optimization.py --data data/har --output runs/optimization
+          python python/verify_optimization.py runs/optimization
+      - name: Compiler vectorization and generated assembly
+        run: |
+          touch runs/optimization/kernel-vectorization.txt
+          g++ -std=c++17 -O2 -ffp-contract=off -fopt-info-vec-optimized=runs/optimization/kernel-vectorization.txt -c src/kernels.cpp -o build/kernels-inspect.o
+          objdump -d -C build/kernels-inspect.o > runs/optimization/kernel-assembly.txt
+          sha256sum runs/optimization/kernel-vectorization.txt runs/optimization/kernel-assembly.txt > runs/optimization/compiler-inspection.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siliconforge-v05-optimization-evidence
+          path: |
+            runs/optimization/*.json
+            runs/optimization/*.jsonl
+            runs/optimization/*.txt
+            runs/optimization/*.sha256
+          if-no-files-found: error

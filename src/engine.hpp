@@ -37,6 +37,7 @@ class Model {
     Weights mean_,scale_,w1_,b1_,ws_,bs_,w2_,b2_,wd_,bd_;
     Model()=default;
     friend class Executor;
+    friend class OptimizedExecutor;
 public:
     static Model load(const std::string& path);
     std::size_t weight_bytes() const noexcept;
