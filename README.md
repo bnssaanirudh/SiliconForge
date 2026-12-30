@@ -85,6 +85,9 @@ The frozen policy passed its quality and coverage targets on all 2,947 held-out 
 
 On the matched x86-64 CI host, AVX2 reduced median held-out forced-full computation from 119.203 µs to 15.733 µs (**7.58× speedup**; limited three-trial bootstrap interval 7.43–7.68×). All 2,947 official test windows matched both exits across reference and optimized variants; full macro-F1 remained 87.98%. Warm optimized execution performs zero core heap allocations using a 24,704-byte aligned arena. No physical-device performance or adaptive-routing gain is implied. Use the explicit optimized API or opt-run command; legacy and measured-profile policy paths remain unchanged until recalibrated.
 
-## v0.6 interoperability candidate
+## v0.6 interoperability — qualified
 
 [Graph format, comparator protocol and quantization research](docs/v0.6-interoperability.md). SFBIN1 is a strict binary representation of the same fixed graph; SFGRAPH1 stays supported. CPU-only matched PyTorch and ONNX Runtime evaluation uses the original hash-pinned checkpoint. INT8 and FP16-storage prototypes are experimental, not selected production kernels.
+
+
+[Verified CI evidence](https://github.com/bnssaanirudh/SiliconForge/actions/runs/52713435335) · [Frozen qualification manifest](docs/v0.6-qualification.json). The original checkpoint re-export matches the pinned graph; binary serialization reduces bytes from 29,531 to 9,832. All 2,947 official windows preserve class predictions across tested FP32 runtimes. On the matched CPU host, AVX2 leads single-window shallow inference (7.15 µs vs ONNX 16.96 µs), while ONNX leads full and batch-16 inference. Experimental INT8 preserves comparable F1 but is substantially slower in NumPy; FP32 remains the default.
