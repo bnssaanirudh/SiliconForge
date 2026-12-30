@@ -1,4 +1,4 @@
-# SiliconForge v0.1 — native conditional execution foundation
+# SiliconForge — native conditional execution and benchmark qualification
 
 Portfolio project 03/10: hardware-aware conditional neural execution. CPU-only, no purchased hardware, no paid services.
 
@@ -40,7 +40,7 @@ build/siliconforge runs/har/har.sf runs/har/sample.txt full
 python python/qualify.py --data "/path/to/UCI HAR Dataset" --run runs/har
 ```
 
-Training uses dual supervised losses; internal validation holds out whole training subjects. The official test subjects are kept separate, and normalization is fit on training subjects alone. Threshold selection targets a validation macro-F1 loss no worse than 1 percentage point; test quality is reported separately, not guaranteed. The report records source-file hashes, group IDs, seeds, model digest and test metrics. The real-data GitHub Actions workflow verifies the official archive against a SHA-256 previously recorded in the AERION project, trains on CPU and compares both exits with PyTorch and ONNX Runtime across 96 fixed held-out windows. Training and comparisons remain pending until this workflow passes. Do not claim actual HAR accuracy, latency or speedup.
+Training uses dual supervised losses; internal validation holds out whole training subjects. The official test subjects are kept separate, and normalization is fit on training subjects alone. Threshold selection targets a validation macro-F1 loss no worse than 1 percentage point; test quality is reported separately, not guaranteed. The report records source-file hashes, group IDs, seeds, model digest and test metrics. The real-data GitHub Actions workflow verifies the official archive against a SHA-256 previously recorded in the AERION project, trains on CPU and compares both exits with PyTorch and ONNX Runtime across 96 fixed held-out windows. The real-data workflow passed ([run 52681407268](https://github.com/bnssaanirudh/SiliconForge/actions/runs/52681407268)). The shallow and full macro-F1 are 87.43% and 87.98% on 2,947 test windows; the validation-selected threshold accepted shallow on 100% of held-out windows. This does not demonstrate useful adaptive scheduling. Native latency and optimization claims require separate evidence.
 
 ## Qualification and next milestones
 
@@ -50,7 +50,7 @@ Training uses dual supervised losses; internal validation holds out whole traini
 - v0.4: contiguous reusable arena, profiling and measured vectorized variants; compare scalar vs optimized native, PyTorch and ONNX under matched settings. Target 1.25x median speedup over scalar native and within 1 pp full macro-F1, not claimed results.
 - v0.5: external-device dataset evaluation (HHAR), demo dashboard, release evidence and limitations.
 
-No semiconductor, embedded-device, clinical, or production-readiness claims. GitHub CI is configured but not yet run remotely.
+No semiconductor, embedded-device, clinical, or production-readiness claims. Native GCC/Clang CI, real HAR qualification and desktop/mobile UI qualification passed at the audited v0.2 baseline. The v0.3 benchmark workflow must pass before its release is qualified.
 
 ## Interactive inference studio
 
@@ -62,3 +62,7 @@ python -m http.server 8765 --bind 127.0.0.1 --directory web
 
 Open http://127.0.0.1:8765/. The interface uses the real qualified SFGRAPH1 weights from [CI run 52681407268](https://github.com/bnssaanirudh/SiliconForge/actions/runs/52681407268), with a pinned SHA-256, local synthetic demonstration stimuli and optional local-only raw input. Model-quality and numerical parity figures come from the archived qualification artifact (22 source files hashed; 96 held-out windows in parity). Browser timings are not native timings; budget estimates are illustrative. The visualization illustrates the computation, not a physical chip. 
 Run `make && node --test web/tests/engine.test.mjs` to compare browser FP32 outputs with C++.
+
+## v0.3 native benchmark
+
+See [benchmark protocol](docs/v0.3-benchmark-methodology.md) and [verified baseline manifest](docs/v0.3-baseline-manifest.json). The reusable native executor preserves SFGRAPH1/CLI semantics. Run a three-trial in-process benchmark with the pinned trained model; raw timings, diagnostics, host and workload manifests are exported. This is a reference measurement, not a claimed optimization speedup.

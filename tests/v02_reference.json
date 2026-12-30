@@ -1,0 +1,1057 @@
+{
+  "seed": 2026,
+  "source": "v0.2 scalar executable / synthetic workload",
+  "cases": [
+    {
+      "window": 0,
+      "options": [
+        "shallow"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 5,
+        "confidence": 0.9866649581,
+        "logits": [
+          -6.471000195,
+          4.590033531,
+          -0.9074369669,
+          -12.99785709,
+          -13.40140915,
+          8.898073196
+        ]
+      }
+    },
+    {
+      "window": 0,
+      "options": [
+        "full"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 5,
+        "confidence": 0.9998310621,
+        "logits": [
+          -19.07823181,
+          11.46934223,
+          3.516447544,
+          -43.73113251,
+          -34.94956589,
+          20.15550423
+        ]
+      }
+    },
+    {
+      "window": 0,
+      "options": [
+        "auto",
+        "0",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 5,
+        "confidence": 0.9866649581,
+        "logits": [
+          -6.471000195,
+          4.590033531,
+          -0.9074369669,
+          -12.99785709,
+          -13.40140915,
+          8.898073196
+        ]
+      }
+    },
+    {
+      "window": 0,
+      "options": [
+        "auto",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 5,
+        "confidence": 0.9998310621,
+        "logits": [
+          -19.07823181,
+          11.46934223,
+          3.516447544,
+          -43.73113251,
+          -34.94956589,
+          20.15550423
+        ]
+      }
+    },
+    {
+      "window": 0,
+      "options": [
+        "auto",
+        "1",
+        "0",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 0,
+      "options": [
+        "auto",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 1,
+      "options": [
+        "shallow"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 2,
+        "confidence": 1,
+        "logits": [
+          -285.1279297,
+          -113.9078445,
+          75.46925354,
+          -969.4263306,
+          -1506.065674,
+          -341.708252
+        ]
+      }
+    },
+    {
+      "window": 1,
+      "options": [
+        "full"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 2,
+        "confidence": 1,
+        "logits": [
+          -876.1231689,
+          -565.9541016,
+          -351.8364258,
+          -2562.341064,
+          -3106.25293,
+          -1443.19519
+        ]
+      }
+    },
+    {
+      "window": 1,
+      "options": [
+        "auto",
+        "0",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 2,
+        "confidence": 1,
+        "logits": [
+          -285.1279297,
+          -113.9078445,
+          75.46925354,
+          -969.4263306,
+          -1506.065674,
+          -341.708252
+        ]
+      }
+    },
+    {
+      "window": 1,
+      "options": [
+        "auto",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 2,
+        "confidence": 1,
+        "logits": [
+          -285.1279297,
+          -113.9078445,
+          75.46925354,
+          -969.4263306,
+          -1506.065674,
+          -341.708252
+        ]
+      }
+    },
+    {
+      "window": 1,
+      "options": [
+        "auto",
+        "1",
+        "0",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 1,
+      "options": [
+        "auto",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 2,
+        "confidence": 1,
+        "logits": [
+          -285.1279297,
+          -113.9078445,
+          75.46925354,
+          -969.4263306,
+          -1506.065674,
+          -341.708252
+        ]
+      }
+    },
+    {
+      "window": 2,
+      "options": [
+        "shallow"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 1,
+        "confidence": 0.9998510747,
+        "logits": [
+          -0.5610091686,
+          13.93895817,
+          -12.60477448,
+          -37.48770905,
+          -37.08095551,
+          5.12364912
+        ]
+      }
+    },
+    {
+      "window": 2,
+      "options": [
+        "full"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 0.9999999991,
+        "logits": [
+          -4.02876997,
+          16.79871178,
+          -28.68150711,
+          -82.23071289,
+          -68.77792358,
+          -19.68173981
+        ]
+      }
+    },
+    {
+      "window": 2,
+      "options": [
+        "auto",
+        "0",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 1,
+        "confidence": 0.9998510747,
+        "logits": [
+          -0.5610091686,
+          13.93895817,
+          -12.60477448,
+          -37.48770905,
+          -37.08095551,
+          5.12364912
+        ]
+      }
+    },
+    {
+      "window": 2,
+      "options": [
+        "auto",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 0.9999999991,
+        "logits": [
+          -4.02876997,
+          16.79871178,
+          -28.68150711,
+          -82.23071289,
+          -68.77792358,
+          -19.68173981
+        ]
+      }
+    },
+    {
+      "window": 2,
+      "options": [
+        "auto",
+        "1",
+        "0",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 2,
+      "options": [
+        "auto",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 3,
+      "options": [
+        "shallow"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 1,
+        "confidence": 0.9998654667,
+        "logits": [
+          -1.042449236,
+          14.10889149,
+          -12.53195763,
+          -37.41770554,
+          -37.11048126,
+          5.193370819
+        ]
+      }
+    },
+    {
+      "window": 3,
+      "options": [
+        "full"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 0.9999999999,
+        "logits": [
+          -5.716622353,
+          17.55639458,
+          -27.96272278,
+          -83.3898468,
+          -69.69628906,
+          -19.11487389
+        ]
+      }
+    },
+    {
+      "window": 3,
+      "options": [
+        "auto",
+        "0",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 1,
+        "confidence": 0.9998654667,
+        "logits": [
+          -1.042449236,
+          14.10889149,
+          -12.53195763,
+          -37.41770554,
+          -37.11048126,
+          5.193370819
+        ]
+      }
+    },
+    {
+      "window": 3,
+      "options": [
+        "auto",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 0.9999999999,
+        "logits": [
+          -5.716622353,
+          17.55639458,
+          -27.96272278,
+          -83.3898468,
+          -69.69628906,
+          -19.11487389
+        ]
+      }
+    },
+    {
+      "window": 3,
+      "options": [
+        "auto",
+        "1",
+        "0",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 3,
+      "options": [
+        "auto",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 4,
+      "options": [
+        "shallow"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 1,
+        "confidence": 0.9986506486,
+        "logits": [
+          -105.3228302,
+          20.51624298,
+          13.90946198,
+          -741.2861938,
+          -1035.169922,
+          -235.9967651
+        ]
+      }
+    },
+    {
+      "window": 4,
+      "options": [
+        "full"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 1,
+        "logits": [
+          -532.5109253,
+          -126.919899,
+          -378.6400146,
+          -2001.198242,
+          -2346.581299,
+          -862.6773682
+        ]
+      }
+    },
+    {
+      "window": 4,
+      "options": [
+        "auto",
+        "0",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 1,
+        "confidence": 0.9986506486,
+        "logits": [
+          -105.3228302,
+          20.51624298,
+          13.90946198,
+          -741.2861938,
+          -1035.169922,
+          -235.9967651
+        ]
+      }
+    },
+    {
+      "window": 4,
+      "options": [
+        "auto",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 1,
+        "logits": [
+          -532.5109253,
+          -126.919899,
+          -378.6400146,
+          -2001.198242,
+          -2346.581299,
+          -862.6773682
+        ]
+      }
+    },
+    {
+      "window": 4,
+      "options": [
+        "auto",
+        "1",
+        "0",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 4,
+      "options": [
+        "auto",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 5,
+      "options": [
+        "shallow"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 5,
+        "confidence": 0.9875356846,
+        "logits": [
+          -6.511902809,
+          4.642548561,
+          -0.9367223382,
+          -13.21145725,
+          -13.63592815,
+          9.018673897
+        ]
+      }
+    },
+    {
+      "window": 5,
+      "options": [
+        "full"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 5,
+        "confidence": 0.9998314088,
+        "logits": [
+          -19.17150116,
+          11.63958549,
+          3.44479084,
+          -44.36249924,
+          -35.43156433,
+          20.32772636
+        ]
+      }
+    },
+    {
+      "window": 5,
+      "options": [
+        "auto",
+        "0",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 5,
+        "confidence": 0.9875356846,
+        "logits": [
+          -6.511902809,
+          4.642548561,
+          -0.9367223382,
+          -13.21145725,
+          -13.63592815,
+          9.018673897
+        ]
+      }
+    },
+    {
+      "window": 5,
+      "options": [
+        "auto",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 5,
+        "confidence": 0.9998314088,
+        "logits": [
+          -19.17150116,
+          11.63958549,
+          3.44479084,
+          -44.36249924,
+          -35.43156433,
+          20.32772636
+        ]
+      }
+    },
+    {
+      "window": 5,
+      "options": [
+        "auto",
+        "1",
+        "0",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 5,
+      "options": [
+        "auto",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 6,
+      "options": [
+        "shallow"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 1,
+        "confidence": 0.9999093352,
+        "logits": [
+          -1.394007683,
+          14.33655834,
+          -12.31204414,
+          -37.5161705,
+          -37.33280945,
+          5.0266819
+        ]
+      }
+    },
+    {
+      "window": 6,
+      "options": [
+        "full"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 1,
+        "logits": [
+          -7.362350941,
+          18.27244949,
+          -27.05741501,
+          -85.467453,
+          -71.27112579,
+          -18.56680679
+        ]
+      }
+    },
+    {
+      "window": 6,
+      "options": [
+        "auto",
+        "0",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 1,
+        "confidence": 0.9999093352,
+        "logits": [
+          -1.394007683,
+          14.33655834,
+          -12.31204414,
+          -37.5161705,
+          -37.33280945,
+          5.0266819
+        ]
+      }
+    },
+    {
+      "window": 6,
+      "options": [
+        "auto",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 1,
+        "logits": [
+          -7.362350941,
+          18.27244949,
+          -27.05741501,
+          -85.467453,
+          -71.27112579,
+          -18.56680679
+        ]
+      }
+    },
+    {
+      "window": 6,
+      "options": [
+        "auto",
+        "1",
+        "0",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 6,
+      "options": [
+        "auto",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 7,
+      "options": [
+        "shallow"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 5,
+        "confidence": 0.9854987914,
+        "logits": [
+          -6.631341934,
+          4.63062048,
+          -0.7274698615,
+          -12.95350838,
+          -13.33341312,
+          8.854248047
+        ]
+      }
+    },
+    {
+      "window": 7,
+      "options": [
+        "full"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 5,
+        "confidence": 0.999841923,
+        "logits": [
+          -19.62664032,
+          11.66737652,
+          3.900987864,
+          -43.95046234,
+          -35.18571854,
+          20.42007065
+        ]
+      }
+    },
+    {
+      "window": 7,
+      "options": [
+        "auto",
+        "0",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 5,
+        "confidence": 0.9854987914,
+        "logits": [
+          -6.631341934,
+          4.63062048,
+          -0.7274698615,
+          -12.95350838,
+          -13.33341312,
+          8.854248047
+        ]
+      }
+    },
+    {
+      "window": 7,
+      "options": [
+        "auto",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 5,
+        "confidence": 0.999841923,
+        "logits": [
+          -19.62664032,
+          11.66737652,
+          3.900987864,
+          -43.95046234,
+          -35.18571854,
+          20.42007065
+        ]
+      }
+    },
+    {
+      "window": 7,
+      "options": [
+        "auto",
+        "1",
+        "0",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 7,
+      "options": [
+        "auto",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 8,
+      "options": [
+        "shallow"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 2,
+        "confidence": 1,
+        "logits": [
+          -105.69104,
+          0.4293708801,
+          35.45299911,
+          -360.2158508,
+          -536.475647,
+          -100.3143005
+        ]
+      }
+    },
+    {
+      "window": 8,
+      "options": [
+        "full"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 1,
+        "logits": [
+          -350.9136353,
+          -55.91889954,
+          -163.3039246,
+          -973.2439575,
+          -1181.94458,
+          -343.0891724
+        ]
+      }
+    },
+    {
+      "window": 8,
+      "options": [
+        "auto",
+        "0",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "shallow",
+        "label": 2,
+        "confidence": 1,
+        "logits": [
+          -105.69104,
+          0.4293708801,
+          35.45299911,
+          -360.2158508,
+          -536.475647,
+          -100.3143005
+        ]
+      }
+    },
+    {
+      "window": 8,
+      "options": [
+        "auto",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "full",
+        "label": 1,
+        "confidence": 1,
+        "logits": [
+          -350.9136353,
+          -55.91889954,
+          -163.3039246,
+          -973.2439575,
+          -1181.94458,
+          -343.0891724
+        ]
+      }
+    },
+    {
+      "window": 8,
+      "options": [
+        "auto",
+        "1",
+        "0",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    },
+    {
+      "window": 8,
+      "options": [
+        "auto",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "expected": {
+        "route": "abstain",
+        "label": null,
+        "confidence": null,
+        "logits": []
+      }
+    }
+  ]
+}

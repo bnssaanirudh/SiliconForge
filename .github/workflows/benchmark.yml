@@ -1,0 +1,48 @@
+name: v0.3 native benchmark evidence
+on:
+  push:
+    paths: ['src/**', 'python/benchmark.py', 'python/verify_benchmark.py', 'tests/**', 'Makefile', '.github/workflows/benchmark.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - run: make test CXX=g++
+      - name: Hash-pinned UCI HAR held-out workload
+        run: |
+          curl --fail --location --retry 3 --max-time 240 'https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip' -o har.zip
+          python python/prepare_har.py har.zip data/har
+      - name: Full warmed in-process benchmark
+        run: |
+          python python/benchmark.py --model web/assets/har.sf --output runs/benchmark --data data/har --compiler g++ --warmup 2 --iterations 8 --trials 3
+          python python/verify_benchmark.py runs/benchmark
+      - name: Same-runner repeat and regression diagnostic
+        run: |
+          python python/benchmark.py --model web/assets/har.sf --output runs/benchmark-repeat --data data/har --compiler g++ --warmup 2 --iterations 8 --trials 3 --baseline runs/benchmark
+          python python/verify_benchmark.py runs/benchmark-repeat
+      - name: Upload reports only (no raw sensor windows)
+        uses: actions/upload-artifact@v4
+        with:
+          name: siliconforge-v03-benchmark-evidence
+          path: |
+            runs/benchmark/host.json
+            runs/benchmark/workload_manifest.json
+            runs/benchmark/raw.jsonl
+            runs/benchmark/raw_samples.csv
+            runs/benchmark/report.json
+            runs/benchmark/verification.json
+            runs/benchmark-repeat/host.json
+            runs/benchmark-repeat/workload_manifest.json
+            runs/benchmark-repeat/raw.jsonl
+            runs/benchmark-repeat/raw_samples.csv
+            runs/benchmark-repeat/report.json
+            runs/benchmark-repeat/verification.json
+          if-no-files-found: error
