@@ -1,0 +1,212 @@
+{
+  "archives": {
+    "audit": {
+      "id": 18305976015,
+      "sha256": "8e57fb79d234077ce672191c21ab23791b1ff886936c95edea230ea4b7bad556"
+    },
+    "benchmark": {
+      "id": 18305481119,
+      "sha256": "d84f0c4322738b9ee6fd686ac22332281a303c5615fccd9d18bae9999e51f8cf"
+    },
+    "candidate": {
+      "id": 18304588694,
+      "sha256": "145a5692d719a273792339982048b369318a085b1bf14e55eeabee8aad4efa32"
+    },
+    "hardening": {
+      "id": 18304982886,
+      "sha256": "d200a927dfba00167e4d7aa6e0d287852feaddfba175d0a29dc0f62abed1fc45"
+    },
+    "interop": {
+      "id": 18304918099,
+      "sha256": "c7e6b37834b8f2fba9d75ff2ac6cc701af10c872ccb0d3af6009e4eb2eabcb35"
+    },
+    "optimization": {
+      "id": 18305617561,
+      "sha256": "66ac4cb02ae8b4383e060e399ea869f79b7051b717575d4b74c9b5f1dc462ce5"
+    },
+    "policy": {
+      "id": 18304393585,
+      "sha256": "cdddd93d59937536945d0542cb028b8cf04b803a0933d960bbe4fe494f473dbe"
+    },
+    "ui": {
+      "id": 18304827761,
+      "sha256": "cb1913cedafbba44d43341bb38da66f42b49185df480b60a0c033c18e3f456d8"
+    }
+  },
+  "fresh_matched_interop": {
+    "host": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "max_abs": 1.52587890625e-05,
+    "single_full_p50_ns": {
+      "avx2/full/1": 23625.0,
+      "onnx/full/1": 25061.5,
+      "reference/full/1": 228037.5,
+      "torch/full/1": 69183.0
+    },
+    "test_n": 2947
+  },
+  "fresh_matched_optimization": {
+    "gate": true,
+    "host": "Intel(R) Xeon(R) 6975P-C",
+    "interval": [
+      11.054643907534153,
+      11.111497200849398
+    ],
+    "quality": {
+      "arena": {
+        "full": 0.8797521808791539,
+        "shallow": 0.8743482901842019
+      },
+      "avx2": {
+        "full": 0.8797521808791539,
+        "shallow": 0.8743482901842019
+      },
+      "reference": {
+        "full": 0.8797521808791539,
+        "shallow": 0.8743482901842019
+      },
+      "sse2": {
+        "full": 0.8797521808791539,
+        "shallow": 0.8743482901842019
+      },
+      "time_major": {
+        "full": 0.8797521808791539,
+        "shallow": 0.8743482901842019
+      },
+      "tuned": {
+        "full": 0.8797521808791539,
+        "shallow": 0.8743482901842019
+      }
+    },
+    "speedup": 11.07933010136624
+  },
+  "fresh_policy": {
+    "adaptive_advantage_demonstrated": false,
+    "recommendation": "fixed_path_baseline",
+    "routes": {
+      "abstain": 0,
+      "full": 0,
+      "shallow": 2947
+    }
+  },
+  "implementation_commit": "1c81c65d837c5c560779474b2df3717bd55757a6",
+  "implementation_tree": "610a3fa4dacf5ded35ecbcc7e6a757016646f183",
+  "local_reverification": {
+    "audit_exact_matches_local": true,
+    "baseline": {
+      "artifact_report_sha256": "18f423080c810179f091e698ab6abe0e00cc95017f7c8c06a3af404d1f3053dc",
+      "data_sources": {
+        "synthetic_extreme": 3,
+        "synthetic_high_motion": 3,
+        "synthetic_low_motion": 3,
+        "uci_har_held_out": 48
+      },
+      "samples": 8208,
+      "statistics_groups_verified": 34,
+      "status": "passed",
+      "trace_records": 1026
+    },
+    "baseline_repeat": {
+      "artifact_report_sha256": "b579fd48da31c1b3ae33b7383c42fc63c36c4c073088a6216c594e263b85c408",
+      "data_sources": {
+        "synthetic_extreme": 3,
+        "synthetic_high_motion": 3,
+        "synthetic_low_motion": 3,
+        "uci_har_held_out": 48
+      },
+      "samples": 8208,
+      "statistics_groups_verified": 34,
+      "status": "passed",
+      "trace_records": 1026
+    },
+    "candidate": {
+      "archive_sha256": "dde059d2dd38c3860cd807866c07df5ea84c51da3318eea2a55d424bbe42c712",
+      "fresh_unpack_inference": "full",
+      "release_gate": "blocked_pending_review",
+      "status": "passed",
+      "verified_files": 19
+    },
+    "interop": {
+      "gate_pass": true,
+      "parity_sha256": "91a7ce8a6d09b56859daa1d960502c6e861370c48ad721937480e03d6c86ec5c",
+      "report_sha256": "7ece7666b40bb19da71b8444437f01f347fb1e9e9e5c14aeec35a0f4d4ef2562",
+      "status": "passed",
+      "test_n": 2947
+    },
+    "optimization": {
+      "raw_sha256": "6778d70c081dd880e1610abbfbcd8c508163074b959a564bce4aad43a976d30d",
+      "release_gate_pass": true,
+      "report_sha256": "4dd9146e7e756e44d2275b39fb388979f75ea1087e1aaee4e52f386874c87b79",
+      "samples": 56700,
+      "status": "passed",
+      "windows": 2947
+    },
+    "policy": {
+      "recommendation": "fixed_path_baseline",
+      "replay_sha256": "4c7cdfcdb54f845f3b99b7603de3a9685b1cb46e154a3c5bb9827279458a6703",
+      "report_sha256": "f6ad6a02613ba82d386b90301efc5c28c54447f4a91dca33ecf663b1b6d7451a",
+      "rows": 2947,
+      "status": "passed"
+    }
+  },
+  "python_advisory_records": {
+    "onnx": 12,
+    "torch": 8
+  },
+  "release_status": "development candidate; security blocked, no public hosting or production release",
+  "security": {
+    "coverage": "collected",
+    "javascript_audit": "success",
+    "native_and_sanitizer": "passed",
+    "python_audit": "failure",
+    "security_gate": "blocked_pending_review"
+  },
+  "ui": {
+    "review": "Inspected desktop hero, lab, full-page composition and mobile top crop. Core screenshot layout has no visible overlap; small monospaced labels may benefit from further contrast/size testing. Automated browser gate passed 320/390 width, forced/adaptive route, tampered model, upload and comparison.",
+    "screenshots": {
+      "desktop.png": "37519c2ab03eb8173a36e4b315aa25629ecaf4124b11e380c0a40a68c603b65b",
+      "mobile.png": "b27084814c9480357597326486575287f758bdf951a2be30400e7e377bac391e"
+    }
+  },
+  "workflow_runs": {
+    "audit": {
+      "conclusion": "success",
+      "id": 52905541662
+    },
+    "benchmark": {
+      "conclusion": "success",
+      "id": 52905541657
+    },
+    "candidate": {
+      "conclusion": "success",
+      "id": 52905541597
+    },
+    "hardening": {
+      "conclusion": "success",
+      "id": 52905541617
+    },
+    "interop": {
+      "conclusion": "success",
+      "id": 52905541653
+    },
+    "native": {
+      "conclusion": "success",
+      "id": 52905541606
+    },
+    "optimization": {
+      "conclusion": "success",
+      "id": 52905541696
+    },
+    "policy": {
+      "conclusion": "success",
+      "id": 52905541647
+    },
+    "training": {
+      "conclusion": "success",
+      "id": 52905541601
+    },
+    "ui": {
+      "conclusion": "success",
+      "id": 52905541620
+    }
+  }
+}
