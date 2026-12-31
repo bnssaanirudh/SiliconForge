@@ -15,3 +15,8 @@ details{margin-top:16px;color:#c5d3c9;font-size:12px}summary{cursor:pointer;padd
 .session-tools .action-row>*{flex:1;min-width:120px}
 .session-opt{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;line-height:1.5}
 .session-opt input{accent-color:#d5fa64;flex-shrink:0}
+
+/* Keyboard navigation and accessible session controls. */
+#lab:focus-visible{outline:3px solid #d5fa64;outline-offset:-4px}
+.session-tools summary{color:#dbe6dc}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

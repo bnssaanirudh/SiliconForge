@@ -2,13 +2,14 @@ const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 const {mkdirSync}=require("node:fs");
 const out="runs/ui-preview";
+const base=process.env.BASE_URL||"http://127.0.0.1:8765/";
 mkdirSync(out,{recursive:true});
 (async()=>{
  const b=await chromium.launch({args:["--no-sandbox"]});
  const desktop=await b.newPage({viewport:{width:1440,height:900},reducedMotion:"reduce"});
  const errors=[],requests=[];desktop.on("request",r=>requests.push({url:r.url(),method:r.method()}));desktop.on("pageerror",e=>errors.push(e.message));
  try {
-  await desktop.goto("http://127.0.0.1:8765/");
+  await desktop.goto(base);
   await desktop.getByText("DIGEST VERIFIED",{exact:true}).waitFor({timeout:20000});
   await desktop.screenshot({path:out+"/desktop.png",fullPage:true});
   for(const [button,route] of [["Shallow","SHALLOW"],["Full","FULL"]]){
@@ -36,7 +37,7 @@ mkdirSync(out,{recursive:true});
     await desktop.getByRole("button",{name,exact:true}).click();
     assert.ok(await desktop.locator(".study-card").count()>0);
   }
-  assert.ok(requests.every(r=>r.method==="GET"&&r.url.startsWith("http://127.0.0.1:8765/")));
+  assert.ok(requests.every(r=>r.method==="GET"&&r.url.startsWith(base)));
   await desktop.getByText("Experiment session",{exact:true}).click();
   await desktop.locator("#policy-preset").selectOption("balanced");
   assert.equal(await desktop.locator("#confidence").inputValue(),"85");
@@ -56,11 +57,11 @@ mkdirSync(out,{recursive:true});
   assert.equal(await desktop.evaluate(()=>localStorage.getItem("siliconforge.session.v1")),null);
   assert.deepEqual(errors,[]);
   const bad=await b.newPage();await bad.route("**/assets/har.sf",route=>route.fulfill({body:"invalid",contentType:"text/plain"}));
-  await bad.goto("http://127.0.0.1:8765/");await bad.getByText("UNAVAILABLE",{exact:true}).waitFor();assert.ok(await bad.locator("#run").isDisabled());
+  await bad.goto(base);await bad.getByText("UNAVAILABLE",{exact:true}).waitFor();assert.ok(await bad.locator("#run").isDisabled());
   await bad.unroute("**/assets/har.sf");await bad.getByRole("button",{name:"Retry model verification"}).click();await bad.getByText("DIGEST VERIFIED",{exact:true}).waitFor();
   await bad.close();
   const mobile=await b.newPage({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,reducedMotion:"reduce"});
-  await mobile.goto("http://127.0.0.1:8765/");
+  await mobile.goto(base);
   await mobile.getByText("DIGEST VERIFIED",{exact:true}).waitFor();
   assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await mobile.screenshot({path:out+"/mobile.png",fullPage:true});

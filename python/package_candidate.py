@@ -25,14 +25,15 @@ def pack(binary,out):
         copy(binary,"bin/siliconforge")
         (root/"bin/siliconforge").chmod(0o755)
         for file in ("README.md","CHANGELOG.md","docs/v0.9-studio-sdk.md","docs/v0.9-research-audit.md",
-                     "docs/v0.8-hardening.md","docs/v0.9-task-ledger.md","python/siliconforge/__init__.py"):
+                     "docs/v0.8-hardening.md","docs/v0.9-task-ledger.md","docs/v1.0-extensions.md","SECURITY.md","python/siliconforge/__init__.py"):
             copy(ROOT/file,file)
-        for p in sorted((ROOT/"web").rglob("*")):
-            if p.is_file() and "tests" not in p.relative_to(ROOT/"web").parts:copy(p,p.relative_to(ROOT))
+        from importlib.util import spec_from_file_location, module_from_spec
+        spec=spec_from_file_location("stage",ROOT/"release/stage.py");stage=module_from_spec(spec);spec.loader.exec_module(stage)
+        for name in stage.FILES:copy(ROOT/"web"/name, "web/"+name)
         version=json.loads(run(binary,"--version"))
         (root/"build.json").write_text(json.dumps({"version":version,"platform":platform.platform(),
                 "architecture":platform.machine(),"dynamic_dependencies":run("ldd",binary),
-                "release_status":"candidate only; security gate blocked; no public deployment"},indent=2)+"\n")
+                "release_status":"native development candidate; research security gate independently reviewed; static demo qualified separately"},indent=2)+"\n")
         # Inventory, not a complete transitive OS SBOM.
         (root/"component-inventory.json").write_text(json.dumps({"schema":1,"components":[
              {"name":"SiliconForge native runtime","version":version["version"],"sha256":sha(binary)},
