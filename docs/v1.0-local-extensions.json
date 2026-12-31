@@ -1,0 +1,200 @@
+{
+  "graph": {
+    "native_max_abs": 1.5263339847138013e-05,
+    "note": "Arena covers graph output slots, not NumPy temporary allocations. Both exits evaluated; no production backend replacement.",
+    "oracle_max_abs": 0.0,
+    "planned_intermediate_bytes": 53760,
+    "timing": {
+      "fixed_numpy": {
+        "calls": 120,
+        "p50_ns": 875083.5,
+        "p95_ns": 2444989.4
+      },
+      "generic_numpy": {
+        "calls": 120,
+        "p50_ns": 998087.0,
+        "p95_ns": 2340560.0999999996
+      }
+    },
+    "unreused_intermediate_bytes": 54000,
+    "windows": 24
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "scheduler": {
+    "edf/16": {
+      "accepted": 105,
+      "coverage": 0.35,
+      "expired": 93,
+      "jobs": 300,
+      "late": 0,
+      "mean_wait_ticks": 62.89523809523809,
+      "queue_full": 102,
+      "simulation_ns": 500399
+    },
+    "edf/4": {
+      "accepted": 94,
+      "coverage": 0.31333333333333335,
+      "expired": 0,
+      "jobs": 300,
+      "late": 0,
+      "mean_wait_ticks": 16.680851063829788,
+      "queue_full": 206,
+      "simulation_ns": 876767
+    },
+    "edf/64": {
+      "accepted": 107,
+      "coverage": 0.3566666666666667,
+      "expired": 193,
+      "jobs": 300,
+      "late": 0,
+      "mean_wait_ticks": 76.1214953271028,
+      "queue_full": 0,
+      "simulation_ns": 1666131
+    },
+    "fifo/16": {
+      "accepted": 106,
+      "coverage": 0.35333333333333333,
+      "expired": 100,
+      "jobs": 300,
+      "late": 0,
+      "mean_wait_ticks": 63.679245283018865,
+      "queue_full": 94,
+      "simulation_ns": 482418
+    },
+    "fifo/4": {
+      "accepted": 90,
+      "coverage": 0.3,
+      "expired": 7,
+      "jobs": 300,
+      "late": 0,
+      "mean_wait_ticks": 16.41111111111111,
+      "queue_full": 203,
+      "simulation_ns": 710649
+    },
+    "fifo/64": {
+      "accepted": 108,
+      "coverage": 0.36,
+      "expired": 192,
+      "jobs": 300,
+      "late": 0,
+      "mean_wait_ticks": 76.24074074074075,
+      "queue_full": 0,
+      "simulation_ns": 523955
+    }
+  },
+  "scope": "Optional experiments only; synthetic graph/scheduler, frozen HAR selector replay",
+  "selector": {
+    "frozen": {
+      "confidence_threshold": 0.72,
+      "learned_threshold": 0.86,
+      "mean": [
+        0.9241611580864854,
+        0.8541838487170523,
+        0.19997138412103335,
+        0.1529255319148936,
+        0.11303191489361702,
+        0.12898936170212766,
+        0.15558510638297873,
+        0.19414893617021275,
+        0.2553191489361702
+      ],
+      "std": [
+        0.12170563845972461,
+        0.23435135958809353,
+        0.24979927263457186,
+        0.35991570346880036,
+        0.31663180685000714,
+        0.3351881654680021,
+        0.36246155803722796,
+        0.3955440895199779,
+        0.4360404581259393
+      ],
+      "temperature": 0.7498942093324558,
+      "weights": [
+        -4.0456837679294315,
+        -0.5494033037867503,
+        -0.6197073716330902,
+        0.25445753844451596,
+        -0.31238176670527695,
+        -0.40167168606130343,
+        -0.0899714881068435,
+        -0.07549319208934702,
+        -0.10481921723382821,
+        0.7765208678151149
+      ]
+    },
+    "frozen_sha256": "febc7e7bcd4754b3d333943ad37ca21c951b07f1d67585126a1a3cb6bd258ba1",
+    "learned_feature_batch_ns_per_window": 388.27598914149985,
+    "limitations": "Retrospective on frozen logits and recorded costs; all accepted; not actual timed scheduler or independent prospective confirmation. Cost model excludes feature overhead except descriptive vectorized Python timing from current host; no cross-host timing comparison intended.",
+    "positive_fraction": 0.03590425531914894,
+    "selection": {
+      "confidence": {
+        "accuracy": 0.9232804232804233,
+        "coverage": 1.0,
+        "deep_fraction": 0.0,
+        "estimated_mean_ns": 41631.26587301587,
+        "macro_f1": 0.922038243010737
+      },
+      "learned": {
+        "accuracy": 0.9232804232804233,
+        "coverage": 1.0,
+        "deep_fraction": 0.0,
+        "estimated_mean_ns": 41631.26587301587,
+        "macro_f1": 0.922038243010737
+      }
+    },
+    "selection_rows": 756,
+    "selection_subjects": [
+      1,
+      25
+    ],
+    "simulated_benefit_only": false,
+    "test": {
+      "confidence": {
+        "accuracy": 0.8744485917882593,
+        "coverage": 1.0,
+        "deep_fraction": 0.0,
+        "estimated_mean_ns": 41641.60298608755,
+        "macro_f1": 0.8743482901842019
+      },
+      "full_conditional": {
+        "accuracy": 0.8805564981336953,
+        "coverage": 1.0,
+        "deep_fraction": 1.0,
+        "estimated_mean_ns": 197739.13674923652,
+        "macro_f1": 0.8797521808791539
+      },
+      "learned": {
+        "accuracy": 0.8744485917882593,
+        "coverage": 1.0,
+        "deep_fraction": 0.0,
+        "estimated_mean_ns": 41641.60298608755,
+        "macro_f1": 0.8743482901842019
+      },
+      "shallow": {
+        "accuracy": 0.8744485917882593,
+        "coverage": 1.0,
+        "deep_fraction": 0.0,
+        "estimated_mean_ns": 41641.60298608755,
+        "macro_f1": 0.8743482901842019
+      }
+    },
+    "test_rows": 2947,
+    "test_subjects": [
+      2,
+      4,
+      9,
+      10,
+      12,
+      13,
+      18,
+      20,
+      24
+    ],
+    "train_rows": 752,
+    "train_subjects": [
+      19,
+      26
+    ]
+  }
+}

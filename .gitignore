@@ -4,3 +4,7 @@ __pycache__/
 .venv/
 data/
 runs/
+*.egg-info/
+python/build/
+python/dist/
+web/tests/experimental.wasm

@@ -1,0 +1,128 @@
+name: v1.0 optional software extensions
+on:
+  push:
+    paths: ['python/experiments/**','experiments/**','examples/**','tests/test_experiments.py','web/tests/wasm*','.github/workflows/extensions.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt build setuptools wheel
+      - run: make test
+      - uses: actions/download-artifact@v4
+        with:
+          name: siliconforge-v04-policy-evidence
+          run-id: 52687628930
+          github-token: ${{ github.token }}
+          path: runs/v04-ci
+      - run: PYTHONPATH=python python -m experiments.run --policy-artifact runs/v04-ci --output runs/extensions/research.json
+      - run: sh experiments/package_smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siliconforge-v10-research-sdk
+          path: |
+            runs/extensions/*.json
+            runs/extensions/wheel/*.whl
+            runs/extensions/wheel-sha256.txt
+          retention-days: 30
+  wasm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y clang lld
+      - run: make && sh experiments/wasm/build.sh
+      - run: mkdir -p runs/extensions && node web/tests/wasm-node.mjs > runs/extensions/wasm-node.json
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          cp build/experimental.wasm web/tests/experimental.wasm
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory web &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node web/tests/wasm-browser.cjs
+      - run: sha256sum build/experimental.wasm > runs/extensions/wasm-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siliconforge-v10-wasm-experiment
+          path: |
+            build/experimental.wasm
+            runs/extensions/wasm-*.json
+            runs/extensions/wasm-sha256.txt
+          retention-days: 30
+  arm:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(uname -m)" = aarch64
+          python -m pip install -r requirements-test.txt
+          make test
+          make opt-generic
+          make benchmark-smoke
+          mkdir -p runs/extensions
+          uname -a > runs/extensions/arm-host.txt
+          g++ --version >> runs/extensions/arm-host.txt
+          build/siliconforge opt-info > runs/extensions/arm-kernels.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siliconforge-v10-arm
+          path: |
+            runs/extensions/arm-*
+            runs/benchmark-smoke/*.json
+            runs/benchmark-smoke/raw.jsonl
+          retention-days: 30
+  container:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker build -f experiments/Dockerfile -t siliconforge-local:experiment .
+          mkdir -p runs/extensions
+          python3 -c 'print("0 "*1152)' > runs/extensions/window.txt
+          docker run --rm --network none --read-only -v "$PWD/runs/extensions/window.txt:/tmp/window.txt:ro" siliconforge-local:experiment /opt/siliconforge/har.sf /tmp/window.txt full > runs/extensions/container-smoke.json
+          python3 -c 'import json; assert json.load(open("runs/extensions/container-smoke.json"))["route"]=="full"'
+          docker image inspect siliconforge-local:experiment --format '{{.Size}}' > runs/extensions/container-size-bytes.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siliconforge-v10-container
+          path: |
+            runs/extensions/container-smoke.json
+            runs/extensions/container-size-bytes.txt
+          retention-days: 30
+  alternative-dataset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - run: |
+          curl -fL --retry 2 --max-time 240 'https://archive.ics.uci.edu/static/public/256/daily%2Band%2Bsports%2Bactivities.zip' -o /tmp/daily-sports.zip
+          PYTHONPATH=python python -m experiments.alternative_data /tmp/daily-sports.zip runs/extensions/alternative-dataset.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siliconforge-v10-alternative-dataset
+          path: runs/extensions/alternative-dataset.json
+          retention-days: 30

@@ -1,0 +1,9 @@
+**
+!src/
+!src/**
+!Makefile
+!web/
+!web/assets/
+!web/assets/har.sf
+!experiments/
+!experiments/Dockerfile

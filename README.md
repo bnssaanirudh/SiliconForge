@@ -109,3 +109,6 @@ See [studio and SDK guide](docs/v0.9-studio-sdk.md), [research audit](docs/v0.9-
     python3 -m http.server 8765 --bind 127.0.0.1 --directory web
 
 The studio runs in a secure local context and verifies frozen graph and evidence digests. This is a development candidate, not a stable release. Python security findings, external device transfer and public deployment qualification remain open. No paid services, no physical hardware required.
+
+## Final roadmap extensions (experimental)
+See [tasks 901–1000 extension protocol, maintenance and scope](docs/v1.0-extensions.md). Optional graph/scheduler, learned selector, policy-only studio sessions, offline SDK wheel, WASM and additional runner/dataset qualification do not replace the pinned v0.9 graph or change release status.

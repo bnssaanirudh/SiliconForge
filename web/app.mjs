@@ -1,3 +1,4 @@
+import {PRESETS,encodeSession,decodeSession,readLocal,saveLocal,clearLocal,validatePolicy} from "./session.mjs";
 import {ASSET_SHA256} from "./pins.mjs";
 import {renderStudy} from "./studies.mjs";
 import {CLASSES,MODEL_SHA256,parseModel,parseWindow,run,sample} from "./engine.mjs";
@@ -115,7 +116,7 @@ function execute(){
     });
   }catch(e){activeRoute="idle";lastStages={encoder:false,shallow:false,deep:false};drawChip();$("node-in").classList.remove("on");safeText("route","INPUT ERROR");safeText("prediction","No prediction");safeText("reason",e.message);safeText("result-confidence","—");safeText("timing","Browser execution: —");$("probabilities").replaceChildren();$("node-shallow").classList.remove("on");$("node-full").classList.remove("on")}
 }
-document.querySelectorAll(".sample").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".sample").forEach(x=>x.classList.toggle("active",x===b));windowData=sample(Number(b.dataset.sample));safeText("signal-kind","SYNTHETIC STIMULUS");safeText("signal-note","Generated input for exploration, not an actual activity recording or a model-quality test.");wave();rawTable();execute()}));
+document.querySelectorAll(".sample").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".sample").forEach(x=>x.classList.toggle("active",x===b));windowData=sample(Number(b.dataset.sample));$("comparison").replaceChildren();safeText("signal-kind","SYNTHETIC STIMULUS");safeText("signal-note","Generated input for exploration, not an actual activity recording or a model-quality test.");wave();rawTable();execute()}));
 document.querySelectorAll(".mode button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".mode button").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b))});updateControls();execute()}));
 for(const id of ["confidence","budget"]){$(id).addEventListener("input",updateControls);$(id).addEventListener("change",execute)}
 $("run").addEventListener("click",execute);
@@ -125,11 +126,36 @@ $("upload").addEventListener("change",async e=>{
  catch(err){safeText("signal-note","Upload rejected: "+err.message+"; previous input retained.")}
  finally{e.target.value=""}
 });
-$("accept-upload").addEventListener("click",()=>{if(!pending)return;windowData=pending;pending=null;$("upload-preview").hidden=true;document.querySelectorAll(".sample").forEach(b=>b.classList.remove("active"));safeText("signal-kind","LOCAL UPLOADED WINDOW");safeText("signal-note","Validated locally; channel ordering remains the uploader's responsibility.");wave();rawTable();execute()});
+$("accept-upload").addEventListener("click",()=>{if(!pending)return;windowData=pending;pending=null;$("comparison").replaceChildren();$("upload-preview").hidden=true;document.querySelectorAll(".sample").forEach(b=>b.classList.remove("active"));safeText("signal-kind","LOCAL UPLOADED WINDOW");safeText("signal-note","Validated locally; channel ordering remains the uploader's responsibility.");wave();rawTable();execute()});
 $("cancel-upload").addEventListener("click",()=>{pending=null;$("upload-preview").hidden=true;safeText("signal-note","Upload cancelled; previous input retained.")});
 const options=()=>[Number($("confidence").value)/100,Number($("budget").value)];
 $("compare").addEventListener("click",()=>{const box=$("comparison");box.className="comparison";box.replaceChildren();try{for(const m of ["shallow","full","auto"]){const r=run(model,windowData,m,...options());const item=element("div",m);item.append(element("b",r.label===undefined?"No prediction":CLASSES[r.label]),element("span",r.route+" · "+r.browser_ms.toFixed(2)+" ms"));box.append(item)}}catch(e){box.textContent=e.message}});
 $("export-policy").addEventListener("click",()=>{const [threshold,budget_ms]=options();const url=URL.createObjectURL(new Blob([JSON.stringify({schema:1,mode,threshold,budget_ms,shallow_ms:1,full_ms:3,cost_source:"illustrative_browser",model_sha256:MODEL_SHA256},null,2)],{type:"application/json"}));const a=element("a");a.href=url;a.download="siliconforge-policy.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+const currentPolicy=()=>({mode,threshold:Number($("confidence").value)/100,budget_ms:Number($("budget").value)});
+let previous=null,committed=currentPolicy();
+function sessionStatus(message){safeText("session-status",message)}
+function persist(){
+ if(!$("session-opt-in").checked)return;
+ try{saveLocal(localStorage,currentPolicy());sessionStatus("Policy saved locally. No sensor data saved.")}
+ catch(e){$("session-opt-in").checked=false;sessionStatus("Local storage unavailable: "+e.message)}
+}
+function recordPolicy(){
+ const p=currentPolicy();if(JSON.stringify(p)!==JSON.stringify(committed)){previous=committed;committed=p;$("session-undo").disabled=false;persist();$("comparison").replaceChildren()}
+}
+function applyPolicy(p,record=true){
+ p=validatePolicy(p);mode=p.mode;$("confidence").value=p.threshold*100;$("budget").value=p.budget_ms;
+ document.querySelectorAll(".mode button").forEach(b=>{b.classList.toggle("active",b.dataset.mode===mode);b.setAttribute("aria-pressed",String(b.dataset.mode===mode))});
+ updateControls();execute();if(record)recordPolicy();
+}
+document.querySelectorAll(".mode button").forEach(b=>b.addEventListener("click",recordPolicy));
+for(const id of ["confidence","budget"])$(id).addEventListener("change",recordPolicy);
+$("policy-preset").addEventListener("change",e=>{const p=PRESETS[e.target.value];if(p)applyPolicy(p);e.target.value=""});
+$("session-undo").addEventListener("click",()=>{if(!previous)return;applyPolicy(previous,false);committed=currentPolicy();previous=null;$("session-undo").disabled=true;$("comparison").replaceChildren();persist();});
+$("session-opt-in").addEventListener("change",()=>{if($("session-opt-in").checked)persist();else{try{clearLocal(localStorage);sessionStatus("Saved policy removed; storage disabled.")}catch(e){sessionStatus("Could not remove storage: "+e.message)}}});
+$("session-clear").addEventListener("click",()=>{try{clearLocal(localStorage);$("session-opt-in").checked=false;sessionStatus("Saved policy removed.");}catch(e){sessionStatus("Could not remove storage: "+e.message)}});
+$("session-export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(encodeSession(currentPolicy()),null,2)],{type:"application/json"}));const a=element("a");a.href=url;a.download="siliconforge-session.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);sessionStatus("Policy-only session exported.")});
+$("session-import").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>4096)throw Error("Session too large");applyPolicy(decodeSession(await f.text()));sessionStatus("Policy-only session imported.")}catch(err){sessionStatus("Import rejected: "+err.message)}finally{e.target.value=""}});
+try{const saved=readLocal(localStorage);if(saved){$("session-opt-in").checked=true;applyPolicy(saved,false);committed=currentPolicy();sessionStatus("Restored saved policy; no sensor data restored.")}}catch(e){sessionStatus("Saved session unavailable or incompatible.")}
 new ResizeObserver(wave).observe($("wave"));new ResizeObserver(()=>drawChip()).observe($("chip"));updateControls();rawTable();wave();drawChip();
 async function verified(path,expected){
  const response=await fetch(path,{cache:"no-store"});if(!response.ok)throw Error("Could not load "+path);
