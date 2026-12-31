@@ -112,3 +112,4 @@ The studio runs in a secure local context and verifies frozen graph and evidence
 
 ## Final roadmap extensions (experimental)
 See [tasks 901–1000 extension protocol, maintenance and scope](docs/v1.0-extensions.md). Optional graph/scheduler, learned selector, policy-only studio sessions, offline SDK wheel, WASM and additional runner/dataset qualification do not replace the pinned v0.9 graph or change release status.
+The [final extension qualification](docs/v1.0-extensions.md#verified-outcomes--31-december-2026) and [machine-readable manifest](docs/v1.0-extension-qualification.json) record matched checksums, ARM64, WASM, alternative dataset, wheel and container results. The stable release remains blocked by the training dependency audit.

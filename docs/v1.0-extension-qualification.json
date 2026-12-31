@@ -1,0 +1,560 @@
+{
+  "alternative_dataset": {
+    "archive_sha256": "f42ad7744ecf14151c9fa3a86dfb5b24de9d7cb7ffe956ef5de242983459c77e",
+    "counts": {
+      "test": 720,
+      "train": 1440,
+      "validation": 720
+    },
+    "frozen": {
+      "features": "Torso acceleration summary (15) vs acceleration + gyroscope summary (30)",
+      "models": "Nearest centroid, train-only scaling",
+      "test_subjects": [
+        7,
+        8
+      ],
+      "threshold": 0.36,
+      "train_subjects": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "validation_subjects": [
+        5,
+        6
+      ]
+    },
+    "limitations": "Separate within-dataset six-class experiment; no transfer to SFGRAPH1; 25 Hz five-second torso segments, not phone HAR. No native latency or hardware result; no cross-dataset pooling.",
+    "source_file_count": 2880,
+    "source_file_manifest_sha256": "11488ad5a3373832bd03bb4ad48c19e6b6819fd8ab00a6bd8c277d6e652f30a0",
+    "status": "pinned_archive",
+    "test": {
+      "full": {
+        "accuracy": 0.6916666666666667,
+        "coverage": 1.0,
+        "deep_fraction": 1.0,
+        "macro_f1": 0.6813591865539266
+      },
+      "selected": {
+        "accuracy": 0.7180555555555556,
+        "coverage": 1.0,
+        "deep_fraction": 0.39305555555555555,
+        "macro_f1": 0.7143197699412122
+      },
+      "shallow": {
+        "accuracy": 0.7694444444444445,
+        "coverage": 1.0,
+        "deep_fraction": 0.0,
+        "macro_f1": 0.7690347193560574
+      }
+    },
+    "validation_selected": {
+      "accuracy": 0.6888888888888889,
+      "coverage": 1.0,
+      "deep_fraction": 0.5611111111111111,
+      "macro_f1": 0.6355433517463221
+    }
+  },
+  "alternative_hashes_match_across_acquisitions": true,
+  "archives": {
+    "alternative.zip": {
+      "id": 18311086008,
+      "sha256": "da8afd5f7b65917943c2e04f5c95cb32f747cfcdd9aaadc3a4a1b25c7f913111"
+    },
+    "alternative2.zip": {
+      "id": 18311515577,
+      "sha256": "57bc738bd00e2d0b841b82c0ac8a002c96481777395c74d3d37000295aecb538"
+    },
+    "arm.zip": {
+      "id": 18309579225,
+      "sha256": "486359015d709963a1a7befd3a21bc145547c48e7b9dd33433fef7804beeff33"
+    },
+    "arm2.zip": {
+      "id": 18311540463,
+      "sha256": "7b530d413a4a4932f9581eb90c3be88170eef72e3ef24203f3082aab5e1b1374"
+    },
+    "candidate.zip": {
+      "id": 18310619059,
+      "sha256": "c1c39d25183185ba86c4e8476adc2e39909e9b10281cdf6616762b631f9b27c6"
+    },
+    "container.zip": {
+      "id": 18311230919,
+      "sha256": "e0fef52623b6f75c172181879a769528be1958ff0745fd8ed46dd15eeb29e172"
+    },
+    "container2.zip": {
+      "id": 18310657563,
+      "sha256": "0f86d79f264b358d11b45b0157b4302fca14ee78b8de66bfa4fe2646c479128d"
+    },
+    "hardening.zip": {
+      "id": 18310274315,
+      "sha256": "cbaad063202f0c7029301b0c986eff04f79187307fd6f468960b53b89867326f"
+    },
+    "research.zip": {
+      "id": 18311355706,
+      "sha256": "380af373e7a1e549ac213f24794335d8eca7a960390207aabd122aa56c0fc580"
+    },
+    "research2.zip": {
+      "id": 18309883674,
+      "sha256": "d2120594efbe8f2afdf7c4e541490f33923ae159684f41cdbbab920e4f9ad2f6"
+    },
+    "ui.zip": {
+      "id": 18311086046,
+      "sha256": "70f40ed4274442a8548b0430314b382909962f376698ecd4f4c1f5127fe2800b"
+    },
+    "wasm.zip": {
+      "id": 18309909394,
+      "sha256": "bce6452dcd59f115906c6d100a27ae4f01d6a530adfe3a7381bb8a4cebfbc6ba"
+    }
+  },
+  "arm": {
+    "benchmark_verifier": {
+      "artifact_report_sha256": "0c520d012d78dd7ecdda7c8bb7ed02a581c72253418491f5244f65764b778d3b",
+      "data_sources": {
+        "synthetic_extreme": 3,
+        "synthetic_high_motion": 3,
+        "synthetic_low_motion": 3
+      },
+      "samples": 216,
+      "statistics_groups_verified": 28,
+      "status": "passed",
+      "trace_records": 108
+    },
+    "host": "Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux\ng++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "kernels": {
+      "alignment": 64,
+      "kernels": [
+        "arena",
+        "tuned",
+        "time_major",
+        "neon"
+      ],
+      "workspace_bytes": 24704,
+      "workspace_object_bytes": 24704
+    }
+  },
+  "candidate": {
+    "archive_sha256": "5fe2c333ff512682902bb0a6c8dbf0b558c17ed60fc28f66208181e198554918",
+    "fresh_unpack_inference": "full",
+    "release_gate": "blocked_pending_review",
+    "status": "passed",
+    "verified_files": 20
+  },
+  "container": {
+    "image_size_bytes": 81149274,
+    "smoke": {
+      "confidence": 0.9998453273,
+      "label": 5,
+      "logits": [
+        -19.600317,
+        11.66553879,
+        3.865114212,
+        -44.01813889,
+        -35.24687195,
+        20.4399929
+      ],
+      "route": "full"
+    }
+  },
+  "corrective_sha": "51dbec2cf83829856f6551bf2af063a6bece2f12",
+  "corrective_workflows": {
+    "extensions_all_five_passed": 52919304236,
+    "native": 52919304174
+  },
+  "implementation_sha": "5f9fab88098a2491fc9985f47f112dede07224ae",
+  "implementation_workflows": {
+    "benchmark": 52919101711,
+    "candidate": 52919101672,
+    "extensions_initial_failed_wasm_warning": 52919101679,
+    "har": 52919101699,
+    "hardening": 52919101793,
+    "interop": 52919101620,
+    "native": 52919101709,
+    "optimization": 52919101613,
+    "ui": 52919101714
+  },
+  "python_advisory_records": {
+    "onnx": 12,
+    "torch": 8
+  },
+  "research": {
+    "graph": {
+      "native_max_abs": 1.5263339847138013e-05,
+      "note": "Arena covers graph output slots, not NumPy temporary allocations. Both exits evaluated; no production backend replacement.",
+      "oracle_max_abs": 0.0,
+      "planned_intermediate_bytes": 53760,
+      "timing": {
+        "fixed_numpy": {
+          "calls": 120,
+          "p50_ns": 872949.0,
+          "p95_ns": 1015247.9
+        },
+        "generic_numpy": {
+          "calls": 120,
+          "p50_ns": 1008889.0,
+          "p95_ns": 1074777.95
+        }
+      },
+      "unreused_intermediate_bytes": 54000,
+      "windows": 24
+    },
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "scheduler": {
+      "edf/16": {
+        "accepted": 105,
+        "coverage": 0.35,
+        "expired": 93,
+        "jobs": 300,
+        "late": 0,
+        "mean_wait_ticks": 62.89523809523809,
+        "queue_full": 102,
+        "simulation_ns": 657421
+      },
+      "edf/4": {
+        "accepted": 94,
+        "coverage": 0.31333333333333335,
+        "expired": 0,
+        "jobs": 300,
+        "late": 0,
+        "mean_wait_ticks": 16.680851063829788,
+        "queue_full": 206,
+        "simulation_ns": 580216
+      },
+      "edf/64": {
+        "accepted": 107,
+        "coverage": 0.3566666666666667,
+        "expired": 193,
+        "jobs": 300,
+        "late": 0,
+        "mean_wait_ticks": 76.1214953271028,
+        "queue_full": 0,
+        "simulation_ns": 742691
+      },
+      "fifo/16": {
+        "accepted": 106,
+        "coverage": 0.35333333333333333,
+        "expired": 100,
+        "jobs": 300,
+        "late": 0,
+        "mean_wait_ticks": 63.679245283018865,
+        "queue_full": 94,
+        "simulation_ns": 648544
+      },
+      "fifo/4": {
+        "accepted": 90,
+        "coverage": 0.3,
+        "expired": 7,
+        "jobs": 300,
+        "late": 0,
+        "mean_wait_ticks": 16.41111111111111,
+        "queue_full": 203,
+        "simulation_ns": 604351
+      },
+      "fifo/64": {
+        "accepted": 108,
+        "coverage": 0.36,
+        "expired": 192,
+        "jobs": 300,
+        "late": 0,
+        "mean_wait_ticks": 76.24074074074075,
+        "queue_full": 0,
+        "simulation_ns": 699590
+      }
+    },
+    "scope": "Optional experiments only; synthetic graph/scheduler, frozen HAR selector replay",
+    "selector": {
+      "frozen": {
+        "confidence_threshold": 0.72,
+        "learned_threshold": 0.86,
+        "mean": [
+          0.9241611580864854,
+          0.8541838487170523,
+          0.19997138412103335,
+          0.1529255319148936,
+          0.11303191489361702,
+          0.12898936170212766,
+          0.15558510638297873,
+          0.19414893617021275,
+          0.2553191489361702
+        ],
+        "std": [
+          0.12170563845972461,
+          0.23435135958809353,
+          0.24979927263457186,
+          0.35991570346880036,
+          0.31663180685000714,
+          0.3351881654680021,
+          0.36246155803722796,
+          0.3955440895199779,
+          0.4360404581259393
+        ],
+        "temperature": 0.7498942093324558,
+        "weights": [
+          -4.045683767929431,
+          -0.5494033037867503,
+          -0.6197073716330901,
+          0.2544575384445159,
+          -0.31238176670527695,
+          -0.4016716860613035,
+          -0.08997148810684351,
+          -0.07549319208934696,
+          -0.10481921723382823,
+          0.7765208678151149
+        ]
+      },
+      "frozen_sha256": "24fd6dd985f05db5d3e4ee9abe38099d191a41583b3ec07b591a5b73613ab548",
+      "learned_feature_batch_ns_per_window": 300.41320665083134,
+      "limitations": "Retrospective on frozen logits and recorded costs; all accepted; not actual timed scheduler or independent prospective confirmation. Cost model excludes feature overhead except descriptive vectorized Python timing from current host; no cross-host timing comparison intended.",
+      "positive_fraction": 0.03590425531914894,
+      "selection": {
+        "confidence": {
+          "accuracy": 0.9232804232804233,
+          "coverage": 1.0,
+          "deep_fraction": 0.0,
+          "estimated_mean_ns": 41631.26587301587,
+          "macro_f1": 0.922038243010737
+        },
+        "learned": {
+          "accuracy": 0.9232804232804233,
+          "coverage": 1.0,
+          "deep_fraction": 0.0,
+          "estimated_mean_ns": 41631.26587301587,
+          "macro_f1": 0.922038243010737
+        }
+      },
+      "selection_rows": 756,
+      "selection_subjects": [
+        1,
+        25
+      ],
+      "simulated_benefit_only": false,
+      "test": {
+        "confidence": {
+          "accuracy": 0.8744485917882593,
+          "coverage": 1.0,
+          "deep_fraction": 0.0,
+          "estimated_mean_ns": 41641.60298608755,
+          "macro_f1": 0.8743482901842019
+        },
+        "full_conditional": {
+          "accuracy": 0.8805564981336953,
+          "coverage": 1.0,
+          "deep_fraction": 1.0,
+          "estimated_mean_ns": 197739.13674923652,
+          "macro_f1": 0.8797521808791539
+        },
+        "learned": {
+          "accuracy": 0.8744485917882593,
+          "coverage": 1.0,
+          "deep_fraction": 0.0,
+          "estimated_mean_ns": 41641.60298608755,
+          "macro_f1": 0.8743482901842019
+        },
+        "shallow": {
+          "accuracy": 0.8744485917882593,
+          "coverage": 1.0,
+          "deep_fraction": 0.0,
+          "estimated_mean_ns": 41641.60298608755,
+          "macro_f1": 0.8743482901842019
+        }
+      },
+      "test_rows": 2947,
+      "test_subjects": [
+        2,
+        4,
+        9,
+        10,
+        12,
+        13,
+        18,
+        20,
+        24
+      ],
+      "train_rows": 752,
+      "train_subjects": [
+        19,
+        26
+      ]
+    }
+  },
+  "security": {
+    "coverage": "collected",
+    "javascript_audit": "success",
+    "native_and_sanitizer": "passed",
+    "python_audit": "failure",
+    "security_gate": "blocked_pending_review"
+  },
+  "status": "Software development candidate; experiments qualified as scoped. Production security, actual hosted demo and optional future research not complete.",
+  "wasm": {
+    "browser": {
+      "cross_origin_isolated": false,
+      "max_absolute_error": 0,
+      "memory_bytes": 131072,
+      "scope": "Synthetic forced exits, WASM logits vs JS logits + prediction postprocessing; not equal timer scope",
+      "times": {
+        "full/javascript_with_postprocessing": {
+          "median_ms": 0.9899999999984478,
+          "trials_ms": [
+            0.9866666666678309,
+            0.9866666666678309,
+            0.9899999999984478,
+            0.990000000000388,
+            0.9916666666666667
+          ]
+        },
+        "full/wasm_logits": {
+          "median_ms": 0.11666666666666667,
+          "trials_ms": [
+            0.11666666666666667,
+            0.11666666666666667,
+            0.11666666666666667,
+            0.11833333333294528,
+            0.12333333333372139
+          ]
+        },
+        "shallow/javascript_with_postprocessing": {
+          "median_ms": 0.2833333333333333,
+          "trials_ms": [
+            0.2783333333325572,
+            0.2833333333333333,
+            0.2833333333333333,
+            0.2833333333333333,
+            0.315000000000388
+          ]
+        },
+        "shallow/wasm_logits": {
+          "median_ms": 0.05499999999883585,
+          "trials_ms": [
+            0.03833333333216918,
+            0.04500000000116415,
+            0.05499999999883585,
+            0.058333333333333334,
+            0.075
+          ]
+        }
+      }
+    },
+    "independent_local_reverification": {
+      "cross_origin_isolated": false,
+      "max_absolute_error": 0,
+      "memory_bytes": 131072,
+      "scope": "Synthetic forced exits, WASM logits vs JS logits + prediction postprocessing; not equal timer scope",
+      "times": {
+        "full/javascript_with_postprocessing": {
+          "median_ms": 1.4279218833333327,
+          "trials_ms": [
+            1.3285032,
+            1.3751042500000001,
+            1.4279218833333327,
+            1.4433667499999994,
+            1.505047666666665
+          ]
+        },
+        "full/wasm_logits": {
+          "median_ms": 0.18113201666666706,
+          "trials_ms": [
+            0.1731798666666672,
+            0.1778015666666666,
+            0.18113201666666706,
+            0.18120843333333406,
+            0.23904139999999927
+          ]
+        },
+        "shallow/javascript_with_postprocessing": {
+          "median_ms": 0.4320298666666664,
+          "trials_ms": [
+            0.4039912333333338,
+            0.4140149666666664,
+            0.4320298666666664,
+            0.6127868666666672,
+            0.6611672166666664
+          ]
+        },
+        "shallow/wasm_logits": {
+          "median_ms": 0.07344511666666638,
+          "trials_ms": [
+            0.05385041666666742,
+            0.05820705000000051,
+            0.07344511666666638,
+            0.11230378333333325,
+            0.12928971666666675
+          ]
+        }
+      }
+    },
+    "node": {
+      "cross_origin_isolated": false,
+      "max_absolute_error": 0,
+      "memory_bytes": 131072,
+      "scope": "Synthetic forced exits, WASM logits vs JS logits + prediction postprocessing; not equal timer scope",
+      "times": {
+        "full/javascript_with_postprocessing": {
+          "median_ms": 1.016458466666667,
+          "trials_ms": [
+            1.0035594000000003,
+            1.0129969166666675,
+            1.016458466666667,
+            1.0199788666666667,
+            1.103445666666667
+          ]
+        },
+        "full/wasm_logits": {
+          "median_ms": 0.1160143499999999,
+          "trials_ms": [
+            0.11443176666666659,
+            0.11571495000000027,
+            0.1160143499999999,
+            0.1291463333333335,
+            0.1837904500000003
+          ]
+        },
+        "shallow/javascript_with_postprocessing": {
+          "median_ms": 0.2919675166666664,
+          "trials_ms": [
+            0.2876700166666666,
+            0.2892304833333336,
+            0.2919675166666664,
+            0.30135724999999997,
+            0.3199411833333334
+          ]
+        },
+        "shallow/wasm_logits": {
+          "median_ms": 0.03906876666666671,
+          "trials_ms": [
+            0.03578935000000006,
+            0.03790573333333332,
+            0.03906876666666671,
+            0.0393434999999999,
+            0.04282085000000014
+          ]
+        }
+      }
+    },
+    "wasm_sha256": "b00bff46b4ed31c0d73e768304950a2229d268e933f38b5fa0c39530139d1108"
+  },
+  "wheel": {
+    "sha256": "3514fcf5cab3208f0d5aaeaaa4e2c0fe5e311226d5d1f983bddfa35106d0981a",
+    "smoke": {
+      "budget_zero": {
+        "confidence": null,
+        "label": null,
+        "logits": [],
+        "route": "abstain"
+      },
+      "result": {
+        "confidence": 0.9993084868,
+        "label": 5,
+        "logits": [
+          -17.73046875,
+          11.15683746,
+          2.4267416,
+          -44.13647842,
+          -34.96004486,
+          18.43293571
+        ],
+        "route": "full"
+      },
+      "source": "synthetic"
+    }
+  }
+}
