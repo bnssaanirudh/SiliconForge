@@ -88,6 +88,7 @@ jobs:
             runs/extensions/arm-*
             runs/benchmark-smoke/*.json
             runs/benchmark-smoke/raw.jsonl
+            runs/benchmark-smoke/raw_samples.csv
           retention-days: 30
   container:
     if: github.event.repository.visibility == 'public'
@@ -120,7 +121,7 @@ jobs:
       - run: python -m pip install -r requirements-test.txt
       - run: |
           curl -fL --retry 2 --max-time 240 'https://archive.ics.uci.edu/static/public/256/daily%2Band%2Bsports%2Bactivities.zip' -o /tmp/daily-sports.zip
-          PYTHONPATH=python python -m experiments.alternative_data /tmp/daily-sports.zip runs/extensions/alternative-dataset.json
+          PYTHONPATH=python python -m experiments.alternative_data /tmp/daily-sports.zip runs/extensions/alternative-dataset.json --expected-sha256 f42ad7744ecf14151c9fa3a86dfb5b24de9d7cb7ffe956ef5de242983459c77e
       - uses: actions/upload-artifact@v4
         with:
           name: siliconforge-v10-alternative-dataset

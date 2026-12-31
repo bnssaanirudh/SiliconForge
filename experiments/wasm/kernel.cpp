@@ -4,19 +4,23 @@ constexpr int C=9,T=128,H=16,D=32,K=6,W=2334;
 alignas(16) float weights[W],input[C*T],norm[C*T],hidden[H*T],deep[D*T],out[K];
 bool finite(float x){return __builtin_isfinite(x);}
 bool conv(const float* x,const float* w,const float* b,int ci,int co,float* y){
-  for(int o=0;o<co;++o)for(int t=0;t<T;++t){
+  for(int o=0;o<co;++o){
+  for(int t=0;t<T;++t){
     float sum=b[o];
     for(int i=0;i<ci;++i)for(int k=0;k<3;++k){
       int p=t+k-1;if(p>=0&&p<T)sum+=x[i*T+p]*w[(o*ci+i)*3+k];
     }
     if(!finite(sum))return false;
     y[o*T+t]=sum>0?sum:0;
-  }return true;
+  }
+  }
+  return true;
 }
 bool head(const float* x,const float* w,const float* b,int ci){
   float avg[D];for(int i=0;i<ci;++i)avg[i]=0;
   for(int i=0;i<ci;++i){for(int t=0;t<T;++t)avg[i]+=x[i*T+t];avg[i]/=T;}
-  for(int o=0;o<K;++o){float s=b[o];for(int i=0;i<ci;++i)s+=w[o*ci+i]*avg[i];if(!finite(s))return false;out[o]=s;}return true;
+  for(int o=0;o<K;++o){float s=b[o];for(int i=0;i<ci;++i)s+=w[o*ci+i]*avg[i];if(!finite(s))return false;out[o]=s;}
+  return true;
 }
 }
 extern "C" {
