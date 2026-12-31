@@ -1,10 +1,11 @@
 CXX ?= c++
+SF_REVISION := $(shell git rev-parse HEAD 2>/dev/null || echo unknown)
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
 .PHONY: all test clean benchmark-smoke opt-sanitize opt-generic
 all: build/siliconforge
 build/siliconforge: src/main.cpp src/engine.cpp src/binary_model.cpp src/benchmark.cpp src/policy.cpp src/policy.hpp src/optimized.cpp src/optimized.hpp src/kernels.cpp src/kernels.hpp src/optimization.cpp src/engine.hpp src/benchmark.hpp src/binary_model.hpp src/parse.hpp Makefile
 	mkdir -p build
-	$(CXX) $(CXXFLAGS) src/main.cpp src/engine.cpp src/binary_model.cpp src/benchmark.cpp src/policy.cpp src/optimized.cpp src/kernels.cpp src/optimization.cpp -pthread -lcrypto -o $@
+	$(CXX) $(CXXFLAGS) -DSF_REVISION=\"$(SF_REVISION)\" src/main.cpp src/engine.cpp src/binary_model.cpp src/benchmark.cpp src/policy.cpp src/optimized.cpp src/kernels.cpp src/optimization.cpp -pthread -lcrypto -o $@
 	printf "%s\n" "$(CXX)" > build/compiler.txt
 	printf "%s\n" "$(CXXFLAGS)" > build/flags.txt
 	python3 -c 'import hashlib,pathlib; print(hashlib.sha256(pathlib.Path("build/siliconforge").read_bytes()).hexdigest())' > build/binary_sha256.txt

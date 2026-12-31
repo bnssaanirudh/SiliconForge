@@ -37,3 +37,15 @@ test("malformed model or window fails closed",()=>{
  assert.throws(()=>parseWindow("NaN ".repeat(1152)));
  assert.equal(parseWindow("0 ".repeat(1152)).length,1152);
 });
+
+test("stages reflect real executed work",()=>{
+ const x=sample(0);
+ assert.deepEqual(run(model,x,"auto",1,0).stages,{encoder:false,shallow:false,deep:false});
+ assert.deepEqual(run(model,x,"auto",1,1).stages,{encoder:true,shallow:true,deep:false});
+ assert.deepEqual(run(model,x,"auto",1,3).stages,{encoder:true,shallow:true,deep:true});
+ assert.deepEqual(run(model,x,"full").stages,{encoder:true,shallow:false,deep:true});
+});
+test("decimal grammar rejects hex, empty fields and overlong tokens",()=>{
+ for(const v of ["0x1","NaN","1e999","1_2","0".repeat(129)])assert.throws(()=>parseWindow((v+" ").repeat(1152)));
+ assert.throws(()=>parseWindow("0,, "+"0 ".repeat(1151)));
+});

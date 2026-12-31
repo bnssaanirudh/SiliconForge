@@ -2,19 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#101315">
 <title>SiliconForge — Compute with intent</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="header"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>silicon<span>forge.</span></a><nav aria-label="Main"><a href="#architecture">Architecture</a><a href="#lab">Inference lab</a><a href="#evidence">Evidence</a></nav><a class="header-cta" href="https://github.com/bnssaanirudh/SiliconForge" target="_blank" rel="noopener">Source <span>↗</span></a></header>
+<body><a class="skip" href="#lab">Skip to inference lab</a>
+<header class="header"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>silicon<span>forge.</span></a><nav aria-label="Main"><a href="#architecture">Architecture</a><a href="#lab">Inference lab</a><a href="#evidence">Evidence</a><a href="#benchmarks">Benchmarks</a></nav><a class="header-cta" href="https://github.com/bnssaanirudh/SiliconForge" target="_blank" rel="noopener">Source <span>↗</span></a></header>
 <main id="top">
 <section class="hero" id="architecture">
 <div class="hero-inner"><div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> Conditional neural execution</p>
 <h1>Compute<br>with <em>intent.</em></h1>
 <p class="hero-description">One model. Two execution paths. A neural runtime that only spends computation when the signal demands it.</p>
 <a class="primary" href="#lab">Enter the inference lab <span>↘</span></a></div>
-<div class="hero-art"><canvas id="chip" aria-label="Conceptual illustration of layered neural execution hardware"></canvas><div class="art-label"><span>SF / GRAPH 01</span><span>CPU-FIRST ARCHITECTURE</span></div></div>
+<div class="hero-art"><canvas id="chip" aria-label="Conceptual illustration of layered neural execution hardware"></canvas><div class="art-label"><span>SF / GRAPH 01</span><span>CONCEPTUAL GRAPH</span></div></div>
 </div>
 <div class="hero-bottom"><span>Native C++17 · PyTorch · ONNX Runtime</span><span>Open-source engineering / UCI HAR</span></div>
 </section>
@@ -28,24 +29,24 @@
 <div class="section-head"><div><p class="section-kicker">Interactive runtime</p><h2>Inside the decision.</h2></div><p>Inspect how the trained graph routes a signal. Change the policy, compare both exits, or upload a window. All computations stay in your browser.</p></div>
 <div class="lab-grid">
 <div class="panel signal-panel">
-<div class="panel-heading"><h3>01 / Input signal</h3><span id="signal-kind">SYNTHETIC STIMULUS</span></div>
+<div class="panel-heading"><h3>Input signal</h3><span id="signal-kind">SYNTHETIC STIMULUS</span></div>
 <div class="sample-controls"><button class="sample active" data-sample="0">Rhythmic</button><button class="sample" data-sample="1">High motion</button><button class="sample" data-sample="2">Low motion</button><label class="upload">Upload window<input id="upload" type="file" accept=".txt,.csv"></label></div>
-<canvas id="wave" aria-label="Nine channel input; three accelerometer axes plotted"></canvas>
-<div class="signal-legend"><span><i class="key c1"></i> body acc X</span><span><i class="key c2"></i> body acc Y</span><span><i class="key c3"></i> body acc Z</span><span>128 samples / channel</span></div>
-<p class="small" id="signal-note">Generated input for exploration, not an actual activity recording or a model-quality test.</p>
+<canvas id="wave" aria-label="Signal plot; use the channel controls and raw data table for numerical values"></canvas>
+<div class="signal-legend" id="channel-controls"></div>
+<label class="slider-label" for="zoom">Visible samples <output id="zoomout">128</output></label><input id="zoom" type="range" min="16" max="128" step="16" value="128"><label class="slider-label" for="offset">Start index <output id="offsetout">0</output></label><input id="offset" type="range" min="0" max="112" value="0"><details><summary>Raw sample values (all nine channels)</summary><div class="scroll-table" id="raw-values"></div></details><div id="upload-preview" hidden><p id="preview-info"></p><button id="accept-upload">Use uploaded window</button> <button id="cancel-upload">Cancel</button></div><p class="small" id="signal-note" role="status">Generated input for exploration, not an actual activity recording or a model-quality test.</p>
 </div>
-<div class="panel policy-panel"><div class="panel-heading"><h3>02 / Execution policy</h3><span>ESTIMATE-BASED</span></div>
+<div class="panel policy-panel"><div class="panel-heading"><h3>Execution policy</h3><span>ESTIMATE-BASED</span></div>
 <div class="mode" role="group" aria-label="Execution mode"><button data-mode="auto" class="active" aria-pressed="true">Adaptive</button><button data-mode="shallow" aria-pressed="false">Shallow</button><button data-mode="full" aria-pressed="false">Full</button></div>
 <label class="slider-label" for="confidence">Minimum confidence <output id="confout">85%</output></label><input id="confidence" type="range" min="0" max="100" value="85">
 <label class="slider-label" for="budget">Budget <output id="budgetout">3.0 ms</output></label><input id="budget" type="range" min="0" max="5" step=".1" value="3">
-<div class="cost"><span>Shallow estimate <b>1.0 ms</b></span><span>Full path estimate <b>3.0 ms</b></span></div>
+<label class="slider-label" for="cost-source">Cost source</label><select id="cost-source"><option>Illustrative browser estimates</option><option disabled>Native measured profile — unavailable in browser</option></select><div class="cost"><span>Shallow estimate <b>1.0 ms</b></span><span>Full path estimate <b>3.0 ms</b></span></div>
 <p class="small">Illustrative browser scheduling costs, not measured CPU costs. Native v0.4 profiles are host-specific and cannot be used here. Forced paths ignore the budget.</p>
-<button class="run" id="run" disabled>Run inference <span>↗</span></button>
+<button class="run" id="run" disabled>Run inference <span>↗</span></button><div class="action-row"><button id="compare" disabled>Compare paths</button><button id="export-policy">Export policy JSON</button></div><div id="comparison" aria-live="polite"></div>
 </div>
 <div class="panel result-panel">
-<div class="panel-heading"><h3>03 / Routed execution</h3><span id="model-status" role="status">VERIFYING MODEL</span></div>
-<div class="route-diagram"><div class="node on" id="node-in">Input<span>9 × 128</span></div><div class="connector"></div><div class="node" id="node-shallow">Shallow<span>16 channels</span></div><div class="connector"></div><div class="node" id="node-full">Deep<span>32 channels</span></div></div>
-<div class="result-main"><div><p class="section-kicker" id="route">AWAITING MODEL</p><h3 id="prediction" aria-live="polite">—</h3><p id="reason">Loading verified model weights.</p></div><div class="confidence-number" id="result-confidence">—</div></div>
+<div class="panel-heading"><h3>Routed execution</h3><span id="model-status" role="status">VERIFYING MODEL</span></div>
+<div class="route-diagram"><div class="node" id="node-in">Encoder<span>9 × 128 → 16</span></div><div class="connector"></div><div class="node" id="node-shallow">Shallow<span>16 channels</span></div><div class="connector"></div><div class="node" id="node-full">Deep<span>32 channels</span></div></div>
+<div class="result-main"><div><p class="section-kicker" id="route">AWAITING MODEL</p><h3 id="prediction" aria-live="polite">—</h3><p id="reason">Loading verified model weights.</p><p id="decision-confidence"></p><button id="retry" hidden>Retry model verification</button></div><div class="confidence-number" id="result-confidence">—</div></div>
 <div class="probabilities" id="probabilities" aria-label="Class probabilities"></div>
 <div class="result-footer"><span id="timing">Browser execution: —</span><span>Not native CPU benchmark</span></div>
 </div>
@@ -55,6 +56,9 @@
 <div class="source-row"><div><strong>Model provenance</strong><p id="digest">Verifying SHA-256…</p></div><a href="https://github.com/bnssaanirudh/SiliconForge/actions/runs/52681407268" target="_blank" rel="noopener">View qualification CI ↗</a><a href="assets/evidence.json">Read evidence JSON ↗</a></div>
 <p class="limitations">Scope: CPU-first research software. No silicon, embedded-device, energy, native latency or clinical claims. Browser compute is distinct from C++ performance.</p>
 </section>
+<section class="benchmarks" id="benchmarks"><div class="section-head"><div><p class="section-kicker">Measured engineering</p><h2>Performance.<br>With context.</h2></div><p>Frozen CI results, not live browser measurements. Each study has its own host and workload. Select a view to inspect the actual measurements.</p></div>
+<div id="bench-status" role="status">Loading verified study manifests…</div><div class="study-tabs" role="group" aria-label="Benchmark view"><button data-study="optimizer" aria-pressed="true">Native kernels</button><button data-study="interop" aria-pressed="false">Runtime comparison</button><button data-study="policy" aria-pressed="false">Routing and quality</button><button data-study="research" aria-pressed="false">Model research</button></div><div id="study" class="study-grid"></div>
+<div class="research-foot"><div><h3>Qualification boundaries</h3><p id="qualification-state">Awaiting evidence.</p></div><a href="assets/studies.json" download>Download study evidence JSON ↗</a></div></section>
 </main><footer><a class="brand" href="#top">silicon<span>forge.</span></a><span>Built for verifiable adaptive inference.</span><a href="https://github.com/bnssaanirudh/SiliconForge">GitHub ↗</a></footer>
 <script type="module" src="app.mjs"></script>
 </body></html>

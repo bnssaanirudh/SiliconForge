@@ -1,0 +1,363 @@
+{
+  "confidence_diagnostic": {
+    "frozen_calibration": {
+      "reliability": {
+        "bins": [
+          {
+            "accuracy": null,
+            "confidence": null,
+            "lower": 0.0,
+            "n": 0,
+            "upper": 0.1
+          },
+          {
+            "accuracy": null,
+            "confidence": null,
+            "lower": 0.1,
+            "n": 0,
+            "upper": 0.2
+          },
+          {
+            "accuracy": null,
+            "confidence": null,
+            "lower": 0.2,
+            "n": 0,
+            "upper": 0.3
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "confidence": 0.37512947066665375,
+            "lower": 0.3,
+            "n": 6,
+            "upper": 0.4
+          },
+          {
+            "accuracy": 0.5384615384615384,
+            "confidence": 0.4605323131973793,
+            "lower": 0.4,
+            "n": 39,
+            "upper": 0.5
+          },
+          {
+            "accuracy": 0.5422535211267606,
+            "confidence": 0.5474546532958414,
+            "lower": 0.5,
+            "n": 142,
+            "upper": 0.6
+          },
+          {
+            "accuracy": 0.6763005780346821,
+            "confidence": 0.650362668321549,
+            "lower": 0.6,
+            "n": 173,
+            "upper": 0.7
+          },
+          {
+            "accuracy": 0.563265306122449,
+            "confidence": 0.7519642307330442,
+            "lower": 0.7,
+            "n": 245,
+            "upper": 0.8
+          },
+          {
+            "accuracy": 0.849802371541502,
+            "confidence": 0.85204374821688,
+            "lower": 0.8,
+            "n": 253,
+            "upper": 0.9
+          },
+          {
+            "accuracy": 0.9593106749640976,
+            "confidence": 0.9791831623621571,
+            "lower": 0.9,
+            "n": 2089,
+            "upper": 1.0
+          }
+        ],
+        "brier": 0.1891820458257426,
+        "ece": 0.0337041781855095,
+        "nll": 0.4377260614790828
+      },
+      "threshold_diagnostics": [
+        {
+          "correct_abstentions": 26,
+          "coverage": 0.9847302341364099,
+          "high_confidence_errors": 351,
+          "risk": 0.12095106822880772,
+          "threshold": 0.5
+        },
+        {
+          "correct_abstentions": 220,
+          "coverage": 0.8778418730912793,
+          "high_confidence_errors": 230,
+          "risk": 0.0889060688055663,
+          "threshold": 0.7
+        },
+        {
+          "correct_abstentions": 573,
+          "coverage": 0.7088564642008822,
+          "high_confidence_errors": 85,
+          "risk": 0.04068932503590235,
+          "threshold": 0.9
+        },
+        {
+          "correct_abstentions": 861,
+          "coverage": 0.6040040719375637,
+          "high_confidence_errors": 64,
+          "risk": 0.035955056179775284,
+          "threshold": 0.95
+        }
+      ]
+    },
+    "uncalibrated": {
+      "reliability": {
+        "bins": [
+          {
+            "accuracy": null,
+            "confidence": null,
+            "lower": 0.0,
+            "n": 0,
+            "upper": 0.1
+          },
+          {
+            "accuracy": null,
+            "confidence": null,
+            "lower": 0.1,
+            "n": 0,
+            "upper": 0.2
+          },
+          {
+            "accuracy": null,
+            "confidence": null,
+            "lower": 0.2,
+            "n": 0,
+            "upper": 0.3
+          },
+          {
+            "accuracy": 0.6153846153846154,
+            "confidence": 0.3725801843847713,
+            "lower": 0.3,
+            "n": 13,
+            "upper": 0.4
+          },
+          {
+            "accuracy": 0.5454545454545454,
+            "confidence": 0.4618877305359927,
+            "lower": 0.4,
+            "n": 66,
+            "upper": 0.5
+          },
+          {
+            "accuracy": 0.6274509803921569,
+            "confidence": 0.5511891980102445,
+            "lower": 0.5,
+            "n": 204,
+            "upper": 0.6
+          },
+          {
+            "accuracy": 0.5632183908045977,
+            "confidence": 0.6534804418161013,
+            "lower": 0.6,
+            "n": 261,
+            "upper": 0.7
+          },
+          {
+            "accuracy": 0.796875,
+            "confidence": 0.7481570979327685,
+            "lower": 0.7,
+            "n": 256,
+            "upper": 0.8
+          },
+          {
+            "accuracy": 0.9287305122494433,
+            "confidence": 0.8597919902580956,
+            "lower": 0.8,
+            "n": 449,
+            "upper": 0.9
+          },
+          {
+            "accuracy": 0.964075382803298,
+            "confidence": 0.9711764414776801,
+            "lower": 0.9,
+            "n": 1698,
+            "upper": 1.0
+          }
+        ],
+        "brier": 0.19001768028206503,
+        "ece": 0.03504256642007542,
+        "nll": 0.405060307352332
+      },
+      "threshold_diagnostics": [
+        {
+          "correct_abstentions": 44,
+          "coverage": 0.9731930777061418,
+          "high_confidence_errors": 335,
+          "risk": 0.11680613668061367,
+          "threshold": 0.5
+        },
+        {
+          "correct_abstentions": 319,
+          "coverage": 0.8154054971157109,
+          "high_confidence_errors": 145,
+          "risk": 0.06034124011652101,
+          "threshold": 0.7
+        },
+        {
+          "correct_abstentions": 940,
+          "coverage": 0.5761791652527994,
+          "high_confidence_errors": 61,
+          "risk": 0.035924617196702,
+          "threshold": 0.9
+        },
+        {
+          "correct_abstentions": 1405,
+          "coverage": 0.4126230064472345,
+          "high_confidence_errors": 44,
+          "risk": 0.03618421052631579,
+          "threshold": 0.95
+        }
+      ]
+    }
+  },
+  "open": [
+    "External HHAR transfer and device metrics",
+    "Pure one-factor optimizer isolation",
+    "Shift-induced calibration on corrupted inputs",
+    "Security review of training dependencies",
+    "Independent fresh-run comparison; this audit reuses previous artifact bytes"
+  ],
+  "participant_generalization": {
+    "group_count": 9,
+    "groups": [
+      {
+        "abstention": 0.0,
+        "adaptive_f1": 0.873015873015873,
+        "full_f1": 0.9108734402852049,
+        "n": 302,
+        "subject_group": 1
+      },
+      {
+        "abstention": 0.0,
+        "adaptive_f1": 0.8912134001408134,
+        "full_f1": 0.8802376680140656,
+        "n": 317,
+        "subject_group": 2
+      },
+      {
+        "abstention": 0.0,
+        "adaptive_f1": 0.6621083321781713,
+        "full_f1": 0.7639081425250077,
+        "n": 288,
+        "subject_group": 3
+      },
+      {
+        "abstention": 0.0,
+        "adaptive_f1": 0.5708888771079473,
+        "full_f1": 0.576874666057635,
+        "n": 294,
+        "subject_group": 4
+      },
+      {
+        "abstention": 0.0,
+        "adaptive_f1": 0.910657507475437,
+        "full_f1": 0.8556120873589191,
+        "n": 320,
+        "subject_group": 5
+      },
+      {
+        "abstention": 0.0,
+        "adaptive_f1": 0.9422834226937663,
+        "full_f1": 0.9649966658260207,
+        "n": 327,
+        "subject_group": 6
+      },
+      {
+        "abstention": 0.0,
+        "adaptive_f1": 0.9467561290293172,
+        "full_f1": 0.9677339290146438,
+        "n": 364,
+        "subject_group": 7
+      },
+      {
+        "abstention": 0.0,
+        "adaptive_f1": 0.9474585596385433,
+        "full_f1": 0.9494734906225589,
+        "n": 354,
+        "subject_group": 8
+      },
+      {
+        "abstention": 0.0,
+        "adaptive_f1": 0.9713403880070546,
+        "full_f1": 0.9476119402985074,
+        "n": 381,
+        "subject_group": 9
+      }
+    ],
+    "intervals": {
+      "adaptive_f1": [
+        0.7852837862611824,
+        0.9369064940928147
+      ],
+      "coverage": [
+        1.0,
+        1.0
+      ],
+      "full_f1": [
+        0.7961324340166036,
+        0.9383694016677624
+      ]
+    },
+    "limitations": "Six-class macro-F1, absent classes contribute zero. Group resampling preserves within-subject dependence; nine subjects and overlapping windows limit inference.",
+    "worst_full_f1": 0.576874666057635
+  },
+  "protocol_sha256": "a4cc79eeffe7bbc549f91d139dad93cc3469b466b67154b4d02e98b0fe88dcfb",
+  "resource_accounting": {
+    "approximate_dense_conv_macs": {
+      "full": 252096,
+      "shallow": 55392
+    },
+    "notes": "Stored weight bytes includes 18 normalizer values. Approximate convolution MACs include padded positions, exclude activation/normalization/pooling. Process RSS and allocation are different quantities. No energy measurement.",
+    "reference_warmed_allocated_bytes": 29312,
+    "serialized_model_bytes": {
+      "full.onnx": 10068,
+      "har.sf": 29531,
+      "har.sfb": 9832,
+      "model.pt": 12837,
+      "shallow.onnx": 3124
+    },
+    "stored_weight_bytes": 9336,
+    "workspace_bytes": 24704
+  },
+  "schema": 1,
+  "source_manifests": {
+    "4": "feb0a096139c521a435306d5728957f05a86b7e5ef855db4b3c166f998d7acae",
+    "5": "da7dfc17cc2eec3b0500d3e0241bb29ec7d445f19feec4f5ae32e3065bd5426e",
+    "6": "07ab5af25019abb57ea1440525fdb91abf80855c8798d65c6c1640a9e0adbb4e",
+    "7": "564ee4cbc12d58f1ab559fbd17db7fb9633a6249126fd1ae0e5bc3c5c069cd35",
+    "8": "cc91eb3cd7d60bf85f6425cb2091bf3e550ad50f4d9f53eb8f4e60482b86417a"
+  },
+  "verified": {
+    "interop": {
+      "gate_pass": true,
+      "parity_sha256": "5eb9b57247ba2632ada2fd329735ddd3b41fec9177192ec40c8872c2a341e350",
+      "report_sha256": "42aa886da9187039b6d3fa86e4ea816b8259a1ea5cb36d88bbe4ae91557a99a9",
+      "status": "passed",
+      "test_n": 2947
+    },
+    "optimizer": {
+      "raw_sha256": "27f4060f59ebc05a4807296bc2c7cf54617bb5b3a0fea8ed7b18e2938777232c",
+      "release_gate_pass": true,
+      "report_sha256": "a98c93bfb6931670912f20e58e228c7a9038236be6c804757e5654ec5f7c8754",
+      "samples": 56700,
+      "status": "passed",
+      "windows": 2947
+    },
+    "policy": {
+      "recommendation": "fixed_path_baseline",
+      "replay_sha256": "eb2e573bc6e7e0b2c8e865a5dfc0deaa3bd9413b4a9a630666247f4eb2c88090",
+      "report_sha256": "35cbdd52637a728fdc4a8756c9c37288648557f4e5c2915f2881e8a949a82629",
+      "rows": 2947,
+      "status": "passed"
+    }
+  }
+}

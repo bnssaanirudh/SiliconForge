@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "purpose": "Retrospective audit of frozen v0.4-v0.8 evidence; no model or policy selection",
+  "group_bootstrap": {"seed": 20261231, "replicates": 2000, "unit": "test subject", "interval": [0.025, 0.975]},
+  "diagnostic_thresholds": [0.5, 0.7, 0.9, 0.95],
+  "hypotheses": {"optimization": "Same-host full-path paired speedup target >= 1.25 with <= 1 percentage point quality gap (previously frozen v0.5)", "routing": "Coverage >= 0.95 and macro-F1 within 1 percentage point of full; nontrivial mixed route required for adaptive advantage (previously frozen v0.4)"},
+  "primary_metrics": ["macro_f1", "coverage", "accepted_risk", "full_p50_ns"],
+  "constraints": ["No test-driven tuning", "No cross-host speed ratios", "No energy or physical-device claims", "Report failures and absent metrics", "Intervals are descriptive; no multiplicity-adjusted significance claims"]
+}

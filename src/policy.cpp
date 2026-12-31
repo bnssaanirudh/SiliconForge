@@ -91,6 +91,12 @@ int policy_main(int argc,char** argv){
         if(argc!=3)throw std::runtime_error("usage: siliconforge profile-id MODEL");
         auto id=identity(argv[2]);std::cout<<"{\"model_sha256\":\""<<id.model<<"\",\"host_sha256\":\""<<id.host<<"\",\"binary_sha256\":\""<<id.binary<<"\"}\n";return 0;
     }
+    if(cmd=="policy-inspect"){
+        if(argc!=4)throw std::runtime_error("usage: siliconforge policy-inspect MODEL PROFILE");
+        (void)Model::load(argv[2]);
+        const auto id=identity(argv[2]);const auto p=load_profile(argv[3],id);
+        std::cout<<"{\"valid\":true,\"profile_sha256\":\""<<p.digest<<"\",\"model_sha256\":\""<<id.model<<"\",\"host_sha256\":\""<<id.host<<"\",\"binary_sha256\":\""<<id.binary<<"\",\"shallow_ns\":"<<p.shallow_ns<<",\"full_ns\":"<<p.full_ns<<",\"deep_increment_ns\":"<<p.increment_ns<<"}\n";return 0;
+    }
     if(cmd=="policy-probe"){
         if(argc!=6)throw std::runtime_error("usage: siliconforge policy-probe MODEL WORKLOAD TEMPERATURE REPEATS");
         const Executor ex(Model::load(argv[2]));const auto windows=workload(argv[3]);

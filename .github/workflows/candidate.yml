@@ -1,0 +1,27 @@
+name: v0.9 candidate build and package
+on:
+  push:
+    paths: ['src/**','web/**','python/**','tests/**','docs/**','configs/v09-audit.json','CMakeLists.txt','CMakePresets.json','Makefile','.github/workflows/candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - run: python python/studio_evidence.py --check
+      - run: cmake --preset release && cmake --build --preset release -j2 && ctest --preset release
+      - run: cmake --preset debug && cmake --build --preset debug -j2 && ctest --preset debug
+      - run: make test
+      - run: python python/package_candidate.py --binary build/cmake-release/siliconforge --out runs/candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siliconforge-v09-candidate
+          path: runs/candidate
+          retention-days: 30

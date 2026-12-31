@@ -1,0 +1,42 @@
+name: v0.9 independent frozen-evidence audit
+on:
+  push:
+    paths: ['python/audit_evidence.py','configs/v09-audit.json','.github/workflows/audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: siliconforge-v04-policy-evidence
+          run-id: 52687628930
+          github-token: ${{ github.token }}
+          path: runs/v04-ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: siliconforge-v05-optimization-evidence
+          run-id: 52689111083
+          github-token: ${{ github.token }}
+          path: runs/v05-ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: siliconforge-v06-interoperability-evidence
+          run-id: 52713435335
+          github-token: ${{ github.token }}
+          path: runs/v06-ci
+      - run: python python/audit_evidence.py --policy runs/v04-ci --optimizer runs/v05-ci --interop runs/v06-ci --out runs/v09-audit/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: siliconforge-v09-audit
+          path: runs/v09-audit/report.json
+          retention-days: 30

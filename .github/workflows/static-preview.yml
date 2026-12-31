@@ -1,0 +1,19 @@
+name: Static studio staging (no deployment)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 python/studio_evidence.py --check
+      - run: mkdir -p runs/static-preview && cp -r web/. runs/static-preview/ && rm -rf runs/static-preview/tests && touch runs/static-preview/.nojekyll
+      - run: printf '%s\n' "$GITHUB_SHA" > runs/static-preview/source-commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-static-staging
+          path: runs/static-preview/
+          include-hidden-files: true
+          retention-days: 30

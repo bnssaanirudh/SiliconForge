@@ -98,3 +98,14 @@ On the matched x86-64 CI host, AVX2 reduced median held-out forced-full computat
 
 
 [Verified research evidence](docs/v0.7-qualification.json): eleven candidates, three matched baseline seeds, 2,947 official test windows, thirteen synthetic perturbations. Original qualified model retained; HHAR real transfer blocked. [Verified hardening evidence](docs/v0.8-qualification.json): 158 native and 158 ASan/UBSan malformed-input cases passed; Python dependency audit has open advisories against the pinned training/comparator versions, so security release gate remains blocked. No claim of production readiness.
+
+## v0.9 development candidate — Studio, SDK, research audit
+
+See [studio and SDK guide](docs/v0.9-studio-sdk.md), [research audit](docs/v0.9-research-audit.md), [audit output](docs/v0.9-audit.json), [task ledger](docs/v0.9-task-ledger.md), and [placement walkthrough](docs/v0.9-demo.md).
+
+    make test
+    build/siliconforge --help
+    build/siliconforge inspect web/assets/har.sf
+    python3 -m http.server 8765 --bind 127.0.0.1 --directory web
+
+The studio runs in a secure local context and verifies frozen graph and evidence digests. This is a development candidate, not a stable release. Python security findings, external device transfer and public deployment qualification remain open. No paid services, no physical hardware required.

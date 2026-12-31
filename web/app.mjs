@@ -1,6 +1,8 @@
+import {ASSET_SHA256} from "./pins.mjs";
+import {renderStudy} from "./studies.mjs";
 import {CLASSES,MODEL_SHA256,parseModel,parseWindow,run,sample} from "./engine.mjs";
 const $=id=>document.getElementById(id);
-let model=null,windowData=sample(0),mode="auto",activeRoute="idle";
+let model=null,windowData=sample(0),mode="auto",activeRoute="idle",lastStages={encoder:false,shallow:false,deep:false};
 const pct=v=>(v*100).toFixed(1)+"%";
 const safeText=(id,value)=>$(id).textContent=value;
 function canvasSize(canvas){
@@ -9,24 +11,35 @@ function canvasSize(canvas){
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return [ctx,box.width,box.height];
 }
-function wave(){
-  const [c,w,h]=canvasSize($("wave"));c.clearRect(0,0,w,h);
-  c.strokeStyle="#34423a";c.lineWidth=.7;
-  for(let i=0;i<=8;i++){c.beginPath();c.moveTo(i*w/8,0);c.lineTo(i*w/8,h);c.stroke();}
-  for(let j=0;j<=6;j++){c.beginPath();c.moveTo(0,j*h/6);c.lineTo(w,j*h/6);c.stroke();}
-  const colors=["#d5fa64","#72ccc8","#e4bb85"];
-  for(let k=0;k<3;k++){
-    let max=0;for(let t=0;t<128;t++)max=Math.max(max,Math.abs(windowData[k*128+t]));
-    c.beginPath();c.strokeStyle=colors[k];c.lineWidth=1.4;
-    for(let t=0;t<128;t++){const x=t*w/127,y=(k+.5)*h/3-windowData[k*128+t]/Math.max(max,.1)*h*.13;t===0?c.moveTo(x,y):c.lineTo(x,y);}
-    c.stroke();
-  }
+const channels=["Body acc X","Body acc Y","Body acc Z","Body gyro X","Body gyro Y","Body gyro Z","Total acc X","Total acc Y","Total acc Z"];
+const colors=["#d5fa64","#72ccc8","#e4bb85","#b1a5ff","#f394a7","#9bd58b","#f5cf6b","#7ea7eb","#e1e9d5"];
+const enabled=channels.map((_,i)=>i<3);let pending=null;
+function element(tag,value,cls){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e}
+function rawTable(){
+ const table=element("table");const head=element("thead");const row=element("tr");["Index",...channels].forEach(x=>row.append(element("th",x)));head.append(row);table.append(head);
+ const body=element("tbody");for(let t=0;t<128;t++){const r=element("tr");r.append(element("th",t));for(let k=0;k<9;k++)r.append(element("td",windowData[k*128+t].toPrecision(5)));body.append(r)}table.append(body);$("raw-values").replaceChildren(table);
 }
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function wave(){
+ const [c,w,h]=canvasSize($("wave"));c.clearRect(0,0,w,h);
+ const count=Number($("zoom").value),start=Math.min(128-count,Number($("offset").value));$("offset").max=128-count;$("offset").value=start;safeText("zoomout",count);safeText("offsetout",start);
+ c.strokeStyle="#34423a";c.lineWidth=.7;
+ for(let i=0;i<=8;i++){c.beginPath();c.moveTo(i*w/8,0);c.lineTo(i*w/8,h);c.stroke();}
+ const visible=enabled.map((v,i)=>v?i:-1).filter(i=>i>=0);
+ if(!visible.length){c.fillStyle="#b7c3b8";c.font="12px Arial";c.fillText("Select a channel to plot",12,24);return}
+ visible.forEach((k,j)=>{
+  let max=0;for(let t=start;t<start+count;t++)max=Math.max(max,Math.abs(windowData[k*128+t]));
+  c.strokeStyle="#34423a";c.beginPath();c.moveTo(0,(j+.5)*h/visible.length);c.lineTo(w,(j+.5)*h/visible.length);c.stroke();
+  c.beginPath();c.strokeStyle=colors[k];c.lineWidth=1.5;
+  for(let t=0;t<count;t++){const x=t*w/(count-1),y=(j+.5)*h/visible.length-windowData[k*128+start+t]/Math.max(max,.1)*h/visible.length*.38;t===0?c.moveTo(x,y):c.lineTo(x,y)}c.stroke();
+ });
+}
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+channels.forEach((name,i)=>{const l=element("label");const b=element("input");b.type="checkbox";b.checked=enabled[i];b.addEventListener("change",()=>{enabled[i]=b.checked;wave()});l.append(b,element("span",name));$("channel-controls").append(l)});
+for(const id of ["zoom","offset"])$(id).addEventListener("input",wave);
 function drawChip(ts=0){
   const [c,w,h]=canvasSize($("chip"));c.clearRect(0,0,w,h);
   const scale=Math.min(w/630,h/550),cx=w*.53,cy=h*.55;
-  const phase=reduced?0:Math.sin(ts/2300)*3;
+  const phase=0;
   function p(x,y,z=0){return [cx+(x-y)*.87*scale,cy+(x+y)*.42*scale-z*scale+phase];}
   function poly(points,fill,stroke="#82927a",lw=.8){c.beginPath();points.forEach((v,i)=>{let [x,y]=p(...v);i?c.lineTo(x,y):c.moveTo(x,y);});c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
   function line(points,color,width=1){c.beginPath();points.forEach((v,i)=>{let [x,y]=p(...v);i?c.lineTo(x,y):c.moveTo(x,y)});c.strokeStyle=color;c.lineWidth=width;c.stroke();}
@@ -58,7 +71,7 @@ function drawChip(ts=0){
   const depths=[44,97,150];
   for(let layer=0;layer<3;layer++){
     const zz=depths[layer],s=layer===2?125:176,lo=-s/2;
-    const active=layer===0||activeRoute==="full"||((activeRoute==="shallow"||activeRoute==="idle")&&layer===1);
+    const active=[lastStages.encoder,lastStages.shallow,lastStages.deep][layer];
     for(const [x,y] of [[lo,lo],[lo+s,lo],[lo,lo+s],[lo+s,lo+s]])line([[x,y,layer===0?5:depths[layer-1]],[x,y,zz]],active?"#bce85c88":"#7d907044",.8);
     prism(lo,lo,zz,s,s,8,active?"#3e5132":"#29342b",active?"#d5fa64cc":"#76866e");
     const count=layer===2?5:8,cell=(s-20)/count;
@@ -73,7 +86,7 @@ function drawChip(ts=0){
   c.beginPath();c.moveTo(ax,ay);c.lineTo(ax+35*scale,ay-28*scale);c.lineTo(Math.min(w-20,ax+130*scale),ay-28*scale);c.strokeStyle="#95aa8c";c.stroke();
   c.fillText("CONDITIONAL",Math.min(w-87,ax+39*scale),ay-34*scale);
   const [bx,by]=p(-90,90,44);c.beginPath();c.moveTo(bx,by);c.lineTo(bx-25*scale,by-16*scale);c.lineTo(Math.max(12,bx-105*scale),by-16*scale);c.stroke();c.fillText("ENCODER",Math.max(12,bx-104*scale),by-22*scale);
-  if(!reduced)requestAnimationFrame(drawChip);
+
 }
 function stat(container,label,value){
   const line=document.createElement("div");line.className="ev-stat";const s=document.createElement("span"),v=document.createElement("strong");s.textContent=label;v.textContent=value;line.append(s,v);container.append(line);
@@ -91,8 +104,8 @@ function execute(){
   if(!model)return;
   try{
     const result=run(model,windowData,mode,Number($("confidence").value)/100,Number($("budget").value));
-    activeRoute=result.route;if(reduced)drawChip();$("node-shallow").classList.toggle("on",result.route!=="abstain"||Number($("budget").value)>=1);
-    $("node-full").classList.toggle("on",result.route==="full");
+    activeRoute=result.route;lastStages=result.stages;drawChip();$("node-in").classList.toggle("on",result.stages.encoder);$("node-shallow").classList.toggle("on",result.stages.shallow);
+    $("node-full").classList.toggle("on",result.stages.deep);safeText("decision-confidence",result.shallow_confidence===null?"Shallow head not evaluated":("Shallow confidence "+pct(result.shallow_confidence)+(mode==="auto"?" / threshold "+$("confidence").value+"%":" / forced path")));
     safeText("route",result.route==="abstain"?"ABSTAIN / NO LABEL":result.route.toUpperCase()+" / ACCEPTED");
     safeText("prediction",result.label===undefined?"No prediction":CLASSES[result.label]);safeText("reason",result.reason);
     safeText("result-confidence",result.confidence===undefined?"—":pct(result.confidence));safeText("timing","Browser execution: "+result.browser_ms.toFixed(2)+" ms");
@@ -100,19 +113,38 @@ function execute(){
     if(result.probabilities)result.probabilities.forEach((p,i)=>{
       const el=document.createElement("div");el.className="prob";const top=document.createElement("div");top.className="prob-top";const a=document.createElement("span"),b=document.createElement("span");a.textContent=CLASSES[i];b.textContent=pct(p);top.append(a,b);const bar=document.createElement("div"),fill=document.createElement("i");bar.className="bar";fill.style.width=(p*100)+"%";bar.append(fill);el.append(top,bar);list.append(el);
     });
-  }catch(e){activeRoute="idle";safeText("route","INPUT ERROR");safeText("prediction","No prediction");safeText("reason",e.message);safeText("result-confidence","—");safeText("timing","Browser execution: —");$("probabilities").replaceChildren();$("node-shallow").classList.remove("on");$("node-full").classList.remove("on")}
+  }catch(e){activeRoute="idle";lastStages={encoder:false,shallow:false,deep:false};drawChip();$("node-in").classList.remove("on");safeText("route","INPUT ERROR");safeText("prediction","No prediction");safeText("reason",e.message);safeText("result-confidence","—");safeText("timing","Browser execution: —");$("probabilities").replaceChildren();$("node-shallow").classList.remove("on");$("node-full").classList.remove("on")}
 }
-document.querySelectorAll(".sample").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".sample").forEach(x=>x.classList.toggle("active",x===b));windowData=sample(Number(b.dataset.sample));safeText("signal-kind","SYNTHETIC STIMULUS");safeText("signal-note","Generated input for exploration, not an actual activity recording or a model-quality test.");wave();execute()}));
+document.querySelectorAll(".sample").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".sample").forEach(x=>x.classList.toggle("active",x===b));windowData=sample(Number(b.dataset.sample));safeText("signal-kind","SYNTHETIC STIMULUS");safeText("signal-note","Generated input for exploration, not an actual activity recording or a model-quality test.");wave();rawTable();execute()}));
 document.querySelectorAll(".mode button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll(".mode button").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b))});updateControls();execute()}));
 for(const id of ["confidence","budget"]){$(id).addEventListener("input",updateControls);$(id).addEventListener("change",execute)}
 $("run").addEventListener("click",execute);
-$("upload").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>250000)throw Error("Window file too large");windowData=parseWindow(await f.text());document.querySelectorAll(".sample").forEach(b=>b.classList.remove("active"));safeText("signal-kind","LOCAL UPLOADED WINDOW");safeText("signal-note","File is processed locally, not transmitted. Input must be 9 × 128 channel-major samples.");wave();execute()}catch(err){safeText("signal-note","Upload rejected: "+err.message+"; previous input retained.")}finally{e.target.value=""}});
-new ResizeObserver(wave).observe($("wave"));if(reduced)new ResizeObserver(()=>drawChip()).observe($("chip"));updateControls();wave();requestAnimationFrame(drawChip);
-try{
-  const [response,evidenceReq]=await Promise.all([fetch("assets/har.sf"),fetch("assets/evidence.json")]);
-  if(!response.ok||!evidenceReq.ok)throw Error("Could not load model/evidence");
-  const bytes=await response.arrayBuffer(),evidence=await evidenceReq.json();
-  const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
-  if(digest!==MODEL_SHA256||digest!==evidence.training.graph_sha256||evidence.parity.status!=="passed")throw Error("Model provenance mismatch");
-  model=parseModel(new TextDecoder().decode(bytes));displayEvidence(evidence);safeText("model-status","DIGEST VERIFIED");safeText("digest",digest);$("run").disabled=false;execute();
-}catch(e){safeText("model-status","UNAVAILABLE");safeText("reason",e.message+" — serve via localhost or HTTPS.");safeText("digest","Model verification did not complete.");}
+$("upload").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;pending=null;$("upload-preview").hidden=true;
+ try{if(f.size>250000)throw Error("Window file too large");pending=parseWindow(await f.text());safeText("preview-info","Validated 9 × 128 values. First channel starts: "+Array.from(pending.slice(0,4),x=>x.toPrecision(4)).join(", ")+". Order: body acceleration, body gyroscope, total acceleration; each X/Y/Z.");$("upload-preview").hidden=false;safeText("signal-note","Review the preview before accepting. No data is transmitted.");}
+ catch(err){safeText("signal-note","Upload rejected: "+err.message+"; previous input retained.")}
+ finally{e.target.value=""}
+});
+$("accept-upload").addEventListener("click",()=>{if(!pending)return;windowData=pending;pending=null;$("upload-preview").hidden=true;document.querySelectorAll(".sample").forEach(b=>b.classList.remove("active"));safeText("signal-kind","LOCAL UPLOADED WINDOW");safeText("signal-note","Validated locally; channel ordering remains the uploader's responsibility.");wave();rawTable();execute()});
+$("cancel-upload").addEventListener("click",()=>{pending=null;$("upload-preview").hidden=true;safeText("signal-note","Upload cancelled; previous input retained.")});
+const options=()=>[Number($("confidence").value)/100,Number($("budget").value)];
+$("compare").addEventListener("click",()=>{const box=$("comparison");box.className="comparison";box.replaceChildren();try{for(const m of ["shallow","full","auto"]){const r=run(model,windowData,m,...options());const item=element("div",m);item.append(element("b",r.label===undefined?"No prediction":CLASSES[r.label]),element("span",r.route+" · "+r.browser_ms.toFixed(2)+" ms"));box.append(item)}}catch(e){box.textContent=e.message}});
+$("export-policy").addEventListener("click",()=>{const [threshold,budget_ms]=options();const url=URL.createObjectURL(new Blob([JSON.stringify({schema:1,mode,threshold,budget_ms,shallow_ms:1,full_ms:3,cost_source:"illustrative_browser",model_sha256:MODEL_SHA256},null,2)],{type:"application/json"}));const a=element("a");a.href=url;a.download="siliconforge-policy.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+new ResizeObserver(wave).observe($("wave"));new ResizeObserver(()=>drawChip()).observe($("chip"));updateControls();rawTable();wave();drawChip();
+async function verified(path,expected){
+ const response=await fetch(path,{cache:"no-store"});if(!response.ok)throw Error("Could not load "+path);
+ const bytes=await response.arrayBuffer();if(!globalThis.crypto?.subtle)throw Error("Secure digest API unavailable");
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+ if(digest!==expected)throw Error("Asset provenance mismatch: "+path);
+ return new TextDecoder().decode(bytes);
+}
+async function loadModel(){
+ model=null;$("run").disabled=true;$("compare").disabled=true;$("retry").hidden=true;safeText("model-status","VERIFYING MODEL");
+ try{
+  const [graph,evidenceText]=await Promise.all([verified("assets/har.sf",MODEL_SHA256),verified("assets/evidence.json",ASSET_SHA256.evidence)]);
+  const evidence=JSON.parse(evidenceText);if(evidence.training.graph_sha256!==MODEL_SHA256||evidence.parity.status!=="passed")throw Error("Model provenance mismatch");
+  model=parseModel(graph);displayEvidence(evidence);safeText("model-status","DIGEST VERIFIED");safeText("digest",MODEL_SHA256);$("run").disabled=false;$("compare").disabled=false;execute();
+ }catch(e){safeText("model-status","UNAVAILABLE");safeText("reason",e.message+" — serve via localhost or HTTPS.");safeText("digest","Model verification did not complete.");$("retry").hidden=false}
+}
+$("retry").addEventListener("click",loadModel);loadModel();
+try{const data=JSON.parse(await verified("assets/studies.json",ASSET_SHA256.studies));safeText("bench-status","Study manifests verified against pinned digests.");let selected="optimizer";renderStudy($("study"),data,selected);safeText("qualification-state",data.hardening.status+"; "+data.research.external.reason);document.querySelectorAll("[data-study]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.study;document.querySelectorAll("[data-study]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderStudy($("study"),data,selected)}))}catch(e){safeText("bench-status","Study evidence unavailable: "+e.message)}

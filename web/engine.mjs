@@ -39,7 +39,9 @@ export function parseWindow(text){
   if(text.length>250000)throw Error("Window file too large");
   const trimmed=text.trim();
   if(/^,|,$|,\s*,/.test(trimmed))throw Error("Missing numeric field");
-  const values=trimmed.split(/[\s,]+/).map(Number);
+  const tokens=trimmed.split(/[\s,]+/);
+  if(tokens.some(v=>v.length>128||! /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(v)))throw Error("Invalid decimal field");
+  const values=tokens.map(Number);
   if(values.length!==C*T||values.some(x=>!Number.isFinite(x)))throw Error("Expected 1,152 finite channel-major values");
   const a=Float32Array.from(values);
   if(a.some(v=>!Number.isFinite(v)))throw Error("Window outside FP32 range");
@@ -48,18 +50,18 @@ export function parseWindow(text){
 export function run(model,window,mode="auto",threshold=.85,budget=3,shallow=1,full=3){
   if(!["auto","full","shallow"].includes(mode)||![threshold,budget,shallow,full].every(Number.isFinite)||threshold<0||threshold>1||budget<0||shallow<=0||full<shallow)throw Error("Invalid routing settings");
   if(window.length!==C*T||window.some(v=>!Number.isFinite(v)))throw Error("Invalid input window");
-  const t=performance.now();const finish=(route,pred={},reason="")=>({route,...pred,reason,browser_ms:performance.now()-t});
+  const t=performance.now();const stages={encoder:false,shallow:false,deep:false};let shallow_confidence=null;const finish=(route,pred={},reason="")=>({route,...pred,reason,stages,shallow_confidence,browser_ms:performance.now()-t});
   if(mode==="auto"&&budget<shallow)return finish("abstain",{},"Budget below estimated shallow cost");
   const [mean,scale,w1,b1,ws,bs,w2,b2,wd,bd]=model;
   const x=Float32Array.from(window,(v,i)=>Math.fround(Math.fround(v-mean[Math.floor(i/T)])/scale[Math.floor(i/T)]));
   if(x.some(v=>!Number.isFinite(v)))throw Error("Normalization overflow");
-  const a=conv(x,w1,b1,C,H);
+  const a=conv(x,w1,b1,C,H);stages.encoder=true;
   if(mode!=="full"){
-    const s=prediction(head(a,ws,bs,H));
+    const s=prediction(head(a,ws,bs,H));stages.shallow=true;shallow_confidence=s.confidence;
     if(mode==="shallow"||s.confidence>=threshold)return finish("shallow",s,"Shallow result accepted");
     if(budget<full)return finish("abstain",{},"Confidence below threshold; deeper path exceeds budget");
   }
-  return finish("full",prediction(head(conv(a,w2,b2,H,D),wd,bd,D)),"Deep result computed");
+  stages.deep=true;return finish("full",prediction(head(conv(a,w2,b2,H,D),wd,bd,D)),"Deep result computed");
 }
 export function sample(kind=0){
   // Synthetic visualization stimulus, not measured HAR samples.
